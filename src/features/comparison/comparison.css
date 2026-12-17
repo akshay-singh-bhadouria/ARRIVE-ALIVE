@@ -1,0 +1,23 @@
+.comparison{display:grid;gap:10px;grid-template-columns:minmax(0,1fr);font-size:12px;color:var(--muted);line-height:1.45;overflow-wrap:anywhere}
+.comparison b{color:var(--ink);font-weight:650}
+.comparison :is(.route-modes,.lookup,.evidence){scroll-margin-block:65px}
+.route-modes{display:grid;grid-template-columns:1fr 1.2fr 1fr;gap:3px;background:var(--base);border:1px solid var(--line);padding:3px;border-radius:8px}
+.route-modes button{display:grid;justify-items:center;gap:3px;padding:7px 0;font-weight:650;border-radius:5px}
+.route-modes button[aria-pressed=true]{background:var(--surface);color:var(--accent)}
+.choice{border-left:2px solid var(--accent);padding-left:10px}
+.choice button,.evidence summary,.lookup button{display:flex;align-items:center;gap:7px;min-height:40px;color:var(--accent);cursor:pointer;font-weight:600}
+.evidence summary{color:var(--muted);justify-content:space-between;padding-inline:4px}
+.evidence summary::after{content:'+';font-size:16px;color:var(--accent)}
+.evidence[open] summary::after{content:'−'}
+.evidence[open]{padding:0 10px 4px;background:var(--base);border-radius:6px}
+.evidence p{margin-bottom:9px}
+.comparison label{display:flex;align-items:center;justify-content:space-between;gap:6px}
+.comparison input{background:var(--base);border:1px solid var(--line);border-radius:6px;min-width:0;color:var(--ink);padding:6px;min-height:40px;max-width:71%}
+.comparison input[type=number]{width:72px}
+.comparison small{color:var(--warning);font-size:12px}
+.lookup summary{display:flex;align-items:center;gap:7px;min-height:40px;cursor:pointer;color:var(--ink)}
+.lookup summary::after{content:'+';margin-left:auto;color:var(--accent)}
+.lookup[open] summary::after{content:'−'}
+.lookup button{justify-content:center;width:100%;background:var(--surface);border-radius:6px;margin-block:8px}
+.lookup p:last-child{color:var(--warning)}
+

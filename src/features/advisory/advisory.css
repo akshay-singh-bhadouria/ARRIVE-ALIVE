@@ -1,0 +1,39 @@
+.conditions select { max-width: 50%; min-height: 38px; }
+.example { margin-top: 12px; border-left: 2px solid var(--warning); padding-left: 12px; font-size: 13px; }
+.example > strong, .why, .calculation b { color: var(--warning); }
+.calculation { padding: 10px; background: var(--surface); border-radius: 6px; }
+.calculation > div { display: flex; justify-content: space-between; gap: 6px; line-height: 1.7; }
+.calculation b { white-space: nowrap; }
+.explanation { text-align: left; font-size: 14px; font-weight: 450; }
+.explanation button { width: 100%; background: var(--surface); }
+.why { display: grid; justify-items: center; font-size: 10px; gap: 2px; min-height: 44px; }
+.why .advisory { font-size: 19px; font-weight: 800; line-height: 36px; min-width: 42px; margin-top: 5px; }
+.why:hover .advisory { background: var(--surface); }
+.telemetry[data-warning] .telemetry-meta .alert-status { font-size: 0; gap: 0; }
+.telemetry[data-warning] .telemetry-meta .alert-status svg { width: 15px; height: 15px; }
+.telemetry[data-warning]:has(.advisory-message) {
+  height: calc(var(--telemetry) + 74px);
+  grid-template-rows: 1fr 27px 44px 31px;
+}
+.advisory-message { display: flex; justify-content: center; align-items: center; gap: 6px;
+  color: var(--muted); font-size: 12px; padding: 0 7px; border-top: 1px solid var(--line); min-width: 0; }
+.advisory-message strong { flex: none; color: var(--warning); }
+.telemetry:has(.advisory-message) .road-warning { border-radius: 0; }
+.advisory-message { border-radius: 0 0 var(--radius) var(--radius); }
+.advisory-message:is([data-advisory=above],[data-advisory=approaching]) {
+  background: #382b17; color: #ffdc9f;
+}
+@media (max-height: 580px) {
+  .telemetry[data-warning]:has(.advisory-message) {
+    height: var(--telemetry); grid-template-rows: 1fr 18px 32px 18px;
+  }
+  .telemetry[data-warning] .speedometer svg { height: 41px; }
+  .telemetry[data-warning] .speed-source { line-height: 13px; }
+  .telemetry[data-warning] .speed { font-size: 11px; line-height: 12px; }
+  .telemetry[data-warning] .telemetry-meta .alert-status { line-height: 0; }
+  .telemetry[data-warning] .why { font-size: 9px; }
+  .why { gap: 0; }
+  .why .advisory { min-width: 30px; line-height: 24px; font-size: 15px; margin-top: 0; }
+  .advisory-message, .telemetry[data-warning] .telemetry-meta { font-size: 10px; }
+  .telemetry[data-warning] .road-warning { line-height: 1.15; }
+}

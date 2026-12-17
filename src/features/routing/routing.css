@@ -1,0 +1,17 @@
+.route-panel .find:disabled { background: var(--surface); color: var(--muted); border: 1px solid var(--line); }
+.route-panel .find:enabled:hover { background: #c9f88a; }
+.route-title { min-height: 54px; }
+.route-title button, .route-credit { color: var(--muted); font-size: 12px; padding-block: 12px; }
+.route-title button:hover, .route-credit:hover { color: var(--accent); }
+.route-note { color: var(--muted); font-size: 12px; line-height: 1.45; margin: 8px 0; overflow-wrap: anywhere; }
+.route-empty { display: grid; justify-items: center; gap: 12px; padding: 30px 12px; color: var(--muted); font-size: 13px; text-align: center; }
+.route-option { min-width: 0; color: var(--ink); background: var(--surface); padding: 12px 14px; border: 1px solid var(--line); border-radius: var(--radius); }
+.route-option strong { font-size: 17px; letter-spacing: -.02em; }
+.route-option > span + span { margin-top: 3px; color: var(--muted); font-size: 12px; }
+.route-option[aria-pressed=true] { background: #b8ee650c; border-color: var(--accent); }
+.route-option[aria-pressed=true] strong, .route-option svg { color: var(--accent); }
+.route-credit { display: inline-block; }
+.route-panel { padding-bottom: 12px; }
+.mobile-summary { color: var(--accent); font-size: 13px; }
+.map .map-credit { flex-wrap: wrap; justify-content: flex-end; column-gap: 7px; row-gap: 0; }
+@media(max-width: 380px) { .map .map-credit { font-size: 10px; } }

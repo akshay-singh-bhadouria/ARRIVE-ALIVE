@@ -1,0 +1,34 @@
+.status[data-gps=active], .map-tools .locate[aria-pressed=true] { color: var(--accent); }
+.status[data-gps=weak], .status[data-gps=lost], .status[data-gps=locating] { color: var(--warning); }
+.status[data-gps=denied], .status[data-gps=unavailable] { color: #ff8888; }
+.map .gps-notice { flex-direction: row; gap: 4px; padding: 4px 6px 4px 12px; }
+.vehicle { pointer-events: none; }
+.vehicle-icon { position: relative; display: grid; width: 40px; height: 40px; place-items: center; }
+.vehicle-icon svg, .position-dot { position: relative; filter: drop-shadow(0 2px 4px #10151288); }
+.accuracy {
+  position: absolute;
+  width: var(--diameter);
+  height: var(--diameter);
+  border-radius: 50%;
+  background: #b8ee651c;
+  border: 1px solid #90c64bb0;
+}
+.position-dot {
+  background: var(--accent);
+  width: 20px;
+  height: 20px;
+  border: 3px solid #132018;
+  outline: 2px solid #f1f4ef;
+  border-radius: 50%;
+}
+@media (max-width: 415px) {
+  header .status { margin-right: 8px; white-space: normal; line-height: 1.15; max-width: 76px; }
+  header .status svg { display: none; }
+}
+@media (max-width: 340px) {
+  header .brand { gap: 4px; }
+  header .status { max-width: 62px; }
+}
+@media (max-height: 580px) and (max-width: 330px) {
+  .map { --tool: 34px; }
+}

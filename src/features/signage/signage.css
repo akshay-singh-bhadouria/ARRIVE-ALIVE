@@ -1,0 +1,51 @@
+.digital-signs strong { font-size:13px; color:var(--accent); }
+.sign-demo { font-size:12px; padding-block:10px; }
+.sign-demo select { max-width:64%; height:40px; }
+.road-symbol { flex:none; width:34px; height:34px; }
+.sign-pin { display:grid; justify-items:center; pointer-events:none; filter:drop-shadow(0 2px 3px #0006); }
+.sign-pin span { padding:1px 5px; background:var(--panel); color:var(--ink); font-size:11px; font-weight:800; border-radius:4px; white-space:nowrap; }
+.sign-pin[data-active=true] span { color:var(--warning); }
+.sign-details section, .upcoming-signs { border-top:1px solid var(--line); }
+.sign-details section { padding-top:10px; }
+.sign-details p { font-size:12px; }
+.sign-row,.upcoming-signs > button { display:flex; align-items:center; text-align:left; width:100%; gap:6px; }
+.sign-row { font-size:12px; min-width:0; color:var(--ink); }
+.sign-row strong { color:var(--ink); }
+.sign-row > span { flex:1; min-width:0; }
+.sign-row :is(strong,small) { display:block; }
+.sign-row small { color:var(--muted); font-size:10px; margin:0; }
+.sign-row b { white-space:nowrap; }
+.sign-row[data-active=true] b { color:var(--warning); }
+.upcoming-signs > button { height:100%; padding:0 9px; }
+.upcoming-signs > button :is(strong,small) { white-space:nowrap; text-overflow:ellipsis; overflow:hidden; }
+.telemetry[data-warning]:has(.upcoming-signs) {
+  grid-template-columns:minmax(0,1fr);
+  height:calc(var(--telemetry) + 184px); grid-template-rows:1fr 27px 44px 31px 64px 46px;
+}
+@media(min-height:711px) {
+  .telemetry[data-warning]:has(.upcoming-signs):has(.curve-panel[data-curve=clear]) {
+    height:calc(var(--telemetry) + 154px); grid-template-rows:1fr 27px 44px 31px 34px 46px;
+  }
+}
+@media(max-height:710px) {
+  .telemetry[data-warning]:has(.upcoming-signs) {
+    height:calc(var(--telemetry) + 86px); grid-template-rows:1fr 18px 32px 18px 46px 40px;
+  }
+  .telemetry[data-warning]:has(.upcoming-signs) .speedometer svg {height:41px}
+  .telemetry:has(.upcoming-signs) .curve-panel small { font-size:10px; line-height:12px; }
+  .upcoming-signs .road-symbol { width:27px; height:27px; }
+}
+@media(max-height:420px) {
+  .telemetry[data-warning]:has(.upcoming-signs) {
+    height:calc(var(--telemetry) + 8px); grid-template-rows:1fr 23px 14px 16px 27px;
+  }
+  .telemetry:has(.upcoming-signs) :is(.telemetry-meta,.curve-panel small) {display:none}
+  .telemetry[data-warning]:has(.upcoming-signs) .speedometer svg {height:32px}
+  .telemetry[data-warning]:has(.upcoming-signs) .speed {line-height:10px}
+  .telemetry[data-warning]:has(.upcoming-signs) .why {min-height:39px}
+  .telemetry[data-warning]:has(.upcoming-signs) .road-warning strong {font-size:10px}
+  .telemetry[data-warning]:has(.upcoming-signs) .road-warning {line-height:11px}
+  .telemetry[data-warning]:has(.upcoming-signs) .road-warning {font-size:10px}
+  .upcoming-signs .sign-row { line-height:12px; font-size:11px; }
+  .upcoming-signs .road-symbol {height:25px; width:25px}
+}

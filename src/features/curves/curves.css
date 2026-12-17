@@ -1,0 +1,30 @@
+.curve-pin { display:flex; align-items:center; gap:4px; padding:4px 7px; border-radius:6px; color:var(--base);
+  background:var(--warning); font-size:12px; font-weight:800; white-space:nowrap; pointer-events:none; box-shadow:var(--shadow); }
+.curve-pin[data-urgent=true] { outline:2px solid #ffe5ae; }
+.curve-demo { font-size:13px; }
+.curve-demo select { max-width:64%; height:40px; }
+.curve-demo svg { width:100%; height:125px; background:var(--base); margin-block:10px; border-radius:6px; }
+.curve-demo > strong { color:var(--warning); text-transform:uppercase; }
+.telemetry[data-warning]:has(.curve-panel) {
+  height:calc(var(--telemetry) + 138px); grid-template-rows:1fr 27px 44px 31px 64px;
+}
+.curve-panel { border-top:1px solid var(--line); border-radius:0 0 var(--radius) var(--radius); }
+.telemetry:has(.curve-panel) .advisory-message { border-radius:0; }
+.curve-panel > button { width:100%; height:100%; display:flex; align-items:center; justify-content:space-between;
+  text-align:left; padding-inline:12px; font-size:12px; color:var(--muted); }
+.curve-panel small { display:block; font-size:11px; line-height:15px; }
+.curve-panel:is([data-curve=upcoming],[data-curve=caution],[data-curve=urgent]) strong { color:var(--warning); }
+.curve-panel[data-curve=urgent] { background:#382b17; }
+.curve-panel[data-curve=urgent] .curve-note { color:#ffdc9f; }
+@media (max-height:680px) {
+  .telemetry[data-warning]:has(.curve-panel) { height:calc(var(--telemetry) + 46px); grid-template-rows:1fr 18px 32px 18px 46px; }
+  .curve-panel > button { font-size:11px; line-height:13px; padding-inline:6px; }
+  .curve-panel small { font-size:10px; line-height:12px; }
+  .telemetry[data-warning]:has(.curve-panel) .speedometer svg { height:41px; }
+}
+@media (max-height:375px) {
+  .telemetry[data-warning]:has(.curve-panel) { height:var(--telemetry); grid-template-rows:1fr 30px 17px 25px; }
+  .telemetry:has(.curve-panel) .telemetry-meta, .curve-panel .curve-note { display:none; }
+  .telemetry[data-warning]:has(.curve-panel) .speedometer svg { height:34px; }
+  .telemetry[data-warning]:has(.curve-panel) .speed { line-height:10px; }
+}

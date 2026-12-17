@@ -1,0 +1,46 @@
+.safety-control[aria-pressed=true] { color: var(--accent); }
+.safety-dialog {
+  margin: auto; position: fixed; inset: 0; width: min(420px,92vw); max-height: 90dvh;
+  background: var(--panel); color: var(--ink); padding: 22px; border: 1px solid var(--line);
+  border-radius: var(--radius); box-shadow: var(--shadow);
+}
+.safety-dialog::backdrop { background: #070b09ba; }
+.safety-dialog h2 { font-size: 18px; font-weight: 700; }
+.safety-dialog p { margin-block: 14px; color: var(--muted); line-height: 1.55; overflow-wrap: anywhere; }
+.safety-dialog strong { color: var(--ink); }
+.safety-dialog button { padding: 0 12px; min-height: 44px; border-radius: 6px; font-weight: 700; }
+.safety-dialog button + button { color: var(--base); background: var(--accent); }
+.telemetry[data-warning] {
+  --signal: var(--muted);
+  height: calc(var(--telemetry) + 54px);
+  grid-template-rows: 1fr 29px 52px;
+}
+.telemetry[data-warning=below] { --signal: var(--accent); }
+.telemetry[data-warning=approaching] { --signal: var(--warning); }
+.telemetry[data-warning=above] { --signal: #ff8383; border-color: #a44343; }
+.telemetry[data-warning=significant] { --signal: #ff6161; border-color: var(--emergency); }
+.telemetry[data-warning] .dial-progress { stroke: var(--signal); }
+.telemetry[data-warning] .speedometer .speed-source { color: var(--signal); }
+.telemetry .limit[data-mapped=true] {
+  background: var(--ink); border: 3px solid #c33030; color: var(--base);
+  width: 43px; height: 43px; font-size: 15px; letter-spacing: -0.6px;
+}
+.road-name { font-weight: 600; color: var(--ink); min-width: 0; }
+.telemetry .gps-accuracy, .road-confidence { flex: none; }
+.road-warning {
+  display: grid; align-content: center; text-align: center; color: var(--signal);
+  border-top: 1px solid var(--line); font-size: 12px; line-height: 1.32;
+  border-radius: 0 0 var(--radius) var(--radius); padding-inline: 5px;
+}
+.road-warning strong { font-size: 13px; letter-spacing: .02em; }
+.telemetry[data-warning=above] .road-warning { background: #471e20; color: #ffd8d8; }
+.telemetry[data-warning=significant] .road-warning { background: #af1e24; color: white; }
+@media (max-height: 580px) {
+  .telemetry[data-warning] { height: var(--telemetry); grid-template-rows: 1fr 20px 37px; }
+  .telemetry[data-warning] .speedometer svg { height: 52px; }
+  .telemetry[data-warning] .speed dd:not(.live-channels) > :first-child { width: 30px; height: 30px; font-size: 12px; margin: 1px auto; }
+  .telemetry[data-warning] .road-warning, .telemetry[data-warning] .road-warning strong { font-size: 11px; }
+}
+@media (max-width: 360px) {
+  .telemetry[data-warning] .road-warning { font-size: 11px; }
+}

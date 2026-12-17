@@ -1,0 +1,43 @@
+.stop-marker { pointer-events: none; }
+[data-stop] {
+  --pin: var(--accent);
+  width: 15px;
+  height: 15px;
+  background: var(--pin);
+  box-shadow: 0 0 0 2px white, 0 2px 7px #0009;
+  border: 3px solid var(--base);
+  border-radius: 50%;
+}
+[data-stop=destination] { --pin: var(--warning); border-radius: 4px; }
+.stop-name {
+  position: absolute;
+  bottom: 32px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: max-content;
+  max-width: min(156px, 40vw);
+  padding: 6px 9px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--ink);
+  background: var(--panel);
+  border: 1px solid var(--pin);
+  border-radius: 7px;
+  box-shadow: var(--shadow);
+  font: 600 13px 'DM Sans Variable', sans-serif;
+}
+.stop-name span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.stop-name svg { flex: none; color: var(--pin); }
+[data-below=true] .stop-name { top: 32px; bottom: auto; }
+.vehicle { z-index: 1; }
+.map-surface { isolation: isolate; }
+@media (max-height: 420px) and (min-width: 520px) {
+  .stop-name { max-width: 116px; padding: 4px 6px; }
+}
+@media (max-height: 405px) and (min-width: 520px) and (max-width: 767px) {
+  .map:has(.stop-marker) .map-tools { flex-direction: column; }
+  .map:has(.stop-marker) .controls { top: 8px; left: 50px; }
+  .map:has(.stop-marker) .map-tools button + button { border-left: 0; border-top: 1px solid var(--line); }
+  .stop-name { max-width: 102px; }
+}

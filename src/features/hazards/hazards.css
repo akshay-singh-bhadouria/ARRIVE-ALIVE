@@ -1,0 +1,86 @@
+.haz-options{display:grid;gap:6px;min-width:0}
+.haz-options label,.haz-options summary{display:flex;align-items:center;gap:8px;min-height:38px;cursor:pointer}
+.haz-options input{accent-color:var(--accent)}
+.haz-options input[type=checkbox]{width:18px;height:18px}
+.haz-options select{background:var(--surface);padding:8px;max-width:100%;min-width:0}
+.haz-options summary{color:var(--accent)}
+.haz-options:disabled{opacity:.6}
+.haz-sample{padding:12px;background:var(--base);border-left:3px solid var(--warning)}
+.haz-sample svg{display:inline;color:var(--warning)}
+.map .haz-telemetry{pointer-events:auto;text-align:left;cursor:pointer}
+.haz-telemetry[data-day=true]{background:#fbfff8;color:#152317;border-color:#875611}
+.haz-telemetry[data-day=true] small{color:#364339}
+.haz-telemetry[data-day=true] svg{color:#855313}
+.map .haz-telemetry span{max-width:340px}
+.map .haz-telemetry b{display:block}
+.map .haz-telemetry:hover{border-color:var(--accent)}
+@media(max-height:580px){
+  .map .haz-telemetry{max-height:102px;overflow:auto;align-items:flex-start}
+}
+@media(max-width:767px) and (max-height:420px){
+  .map .haz-telemetry span:has(b ~ b) small{display:none}
+  .map .haz-telemetry span:has(b ~ b)::after{content:'View details';color:var(--muted);font-size:10px}
+}
+nav .report-control svg,.hazard-dialog .haz-amber,.hazard-dialog [role=alert]{color:var(--warning)}
+@media(max-width:1120px){nav>button:disabled{display:none}}
+@media(max-width:880px){header nav>*{font-size:12px;gap:4px;padding-inline:0}}
+@media(max-width:810px){header nav>* svg{display:none}}
+@media(max-width:767px){header nav>* svg{display:block}.workspace:has(.pick-hazard) .planner{display:none}}
+@media(max-width:359px){header nav>*{font-size:11px}header nav a svg{display:none}}
+.safety-dialog.hazard-dialog{width:min(500px,95vw);padding:16px;max-height:94dvh;overflow:auto;font-size:13px;overscroll-behavior:contain}
+.hazard-dialog p{margin:6px 0;line-height:1.4}
+.hazard-dialog .haz-note,.hazard-dialog .haz-head + strong{color:var(--accent)}
+.haz-head,.haz-actions,.haz-tabs,.passenger,.haz-form label,.haz-banner,.haz-marker{display:flex;align-items:center;justify-content:space-between;gap:6px}
+.haz-actions,.passenger{flex-wrap:wrap}
+.hazard-dialog button,.haz-file{display:flex;align-items:center;justify-content:center;gap:6px}
+.safety-dialog.hazard-dialog button,.haz-file{background:var(--surface);border:1px solid var(--line);border-radius:6px;color:var(--ink);min-height:40px;padding:5px 9px;font-weight:600;cursor:pointer}
+.haz-actions>*,.haz-tabs>*{flex:1}
+.hazard-dialog .haz-head button{width:40px}
+.hazard-dialog button[aria-pressed=true],.hazard-dialog button:enabled:hover,.hazard-dialog .haz-secondary{color:var(--accent);border-color:var(--accent);background:#b8ee6510}
+.hazard-dialog button:disabled,.haz-file:has(:disabled){opacity:.58;cursor:not-allowed}
+.hazard-dialog .haz-review .haz-actions button:last-child,.hazard-dialog .haz-form .haz-actions:last-child button:last-child{background:var(--accent);color:var(--base)}
+.passenger{margin-block:6px;min-height:38px}
+.passenger input{accent-color:var(--accent);width:16px;height:16px;vertical-align:middle}
+.haz-tabs,.haz-list article,.haz-review,.haz-form{margin-top:10px}
+.haz-form,.haz-list,.haz-review{display:grid;gap:8px;min-width:0}
+.haz-form legend,.haz-review h3{font-weight:700;margin-bottom:6px}
+.haz-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
+.hazard-dialog .haz-grid button{font-size:11px;line-height:1.2;padding:5px;justify-content:flex-start;text-align:left;overflow-wrap:anywhere}
+.haz-grid svg,.haz-banner svg,.haz-marker svg{width:22px;height:22px;flex:none;color:var(--warning)}
+.haz-form input,.haz-form select{background:var(--base);padding:6px 8px;border-radius:6px;border:1px solid var(--line);min-height:38px;min-width:0;max-width:100%}
+.haz-form label>*{width:68%}
+.hazard-dialog small,.haz-banner small{display:block;color:var(--muted);font-size:12px}
+.haz-preview{max-height:36dvh;overflow:auto}
+.haz-list article,.haz-preview p{border-top:1px solid var(--line);padding-top:10px;overflow-wrap:anywhere}
+.haz-file{position:relative;overflow:hidden}
+.haz-file input{position:absolute;inset:0;opacity:0;width:100%;cursor:pointer}
+.haz-file:focus-within{outline:2px solid var(--accent)}
+.haz-banner,.haz-marker{background:var(--panel);color:var(--ink);border:1px solid var(--warning);border-radius:8px;box-shadow:var(--shadow);font-size:13px;padding:8px;pointer-events:none}
+.haz-marker{flex-direction:column;font-size:10px;padding:4px;gap:0}
+.haz-banner{position:absolute;top:12px;left:50%;transform:translateX(-50%);width:max-content;max-width:calc(100% - 144px);z-index:2}
+.haz-banner button{pointer-events:auto;background:var(--surface);color:var(--accent);padding:10px;border-radius:5px}
+.map:has(.pick-hazard) canvas{cursor:crosshair}
+.hazard-dialog.hazard-dialog p{margin-block:5px;line-height:1.35}
+.hazard-dialog.hazard-dialog .haz-amber{color:var(--warning)}
+.haz-form>.haz-actions:last-child{position:sticky;bottom:-16px;background:var(--panel);padding:6px 0}
+.hazard-dialog .haz-head{position:sticky;top:-16px;background:var(--panel);z-index:1}
+@media(max-width:540px){
+  .haz-banner{max-width:calc(100% - 128px);font-size:12px;padding:6px}
+  .haz-banner small{font-size:10px}
+  .haz-grid button{flex-direction:column}
+  .hazard-dialog .haz-grid button{text-align:center}
+  .hazard-dialog .haz-actions button{font-size:12px}
+}
+@media(max-height:580px){
+  .haz-banner{top:52px;left:8px;transform:none;max-width:calc(100% - 16px);padding:5px;font-size:11px}
+  .haz-banner small{font-size:10px}
+  .map:has(.pick-hazard) .telemetry{display:none}
+}
+@media(max-height:420px) and (min-width:520px){
+  .haz-banner{left:160px;top:8px;max-width:calc(100% - 170px)}
+}
+@media(max-height:420px) and (min-width:520px) and (max-width:767px){
+  .haz-banner:not(.pick-hazard){left:94px;max-width:calc(44% - 110px);overflow-wrap:anywhere}
+  .haz-banner:not(.pick-hazard) svg{display:none}
+}
+

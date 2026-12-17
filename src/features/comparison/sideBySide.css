@@ -1,0 +1,37 @@
+.matrix-trigger,.matrix-head,.matrix-head button,.plan-controls{display:flex;align-items:center;gap:6px}
+.matrix-trigger,.matrix-head button,.route-matrix th button{min-height:40px;color:var(--accent);font-weight:650;font-size:12px}
+.route-title .matrix-trigger{padding:0}
+.plan-controls{justify-content:space-between}
+.plan-controls summary{cursor:pointer;min-height:40px;display:flex;align-items:center;gap:5px}
+.overlay-list{display:grid;grid-template-columns:1fr 1fr;gap:4px;margin-block:5px}
+.comparison .overlay-list label{justify-content:flex-start;min-height:36px;color:var(--ink)}
+.comparison .overlay-list input{accent-color:var(--accent);min-height:16px;width:16px}
+.route-matrix{margin:auto;border:1px solid var(--line);border-radius:10px;background:var(--panel);color:var(--ink);width:min(96vw,820px);max-height:94dvh;padding:16px;font-size:13px;overscroll-behavior:contain}
+.route-matrix::backdrop{background:#070b09ba}
+.matrix-head{justify-content:space-between;margin-bottom:8px;position:sticky;top:-16px;background:var(--panel);z-index:4}
+.matrix-head h2{font-size:17px;font-weight:750}
+.matrix-head button{justify-content:center;width:40px;background:var(--surface);border-radius:6px}
+.route-matrix p{font-size:12px;color:var(--muted);line-height:1.45;margin:7px 0}
+.route-matrix b,.route-matrix [role=status]{color:var(--accent)}
+.matrix-scroll{max-height:61dvh;overflow:auto;border-radius:6px;border:1px solid var(--line)}
+.route-matrix table{width:100%;border-spacing:0;border-collapse:separate;font-variant-numeric:tabular-nums;text-align:left}
+.route-matrix td,.route-matrix th{border-bottom:1px solid var(--line);padding:9px;min-width:146px;overflow-wrap:anywhere}
+.route-matrix th{font-weight:600;color:var(--muted);background:var(--surface)}
+.route-matrix thead th{position:sticky;top:0;z-index:2;padding-block:4px}
+.route-matrix th:first-child{position:sticky;left:0;z-index:1}
+.route-matrix thead th:first-child{z-index:3}
+.route-matrix th button[aria-pressed=true]{color:var(--ink)}
+.demo-controls{display:flex;flex-wrap:wrap;gap:8px}
+.demo-controls label{display:grid;gap:4px;flex:1;min-width:110px;color:var(--muted)}
+.demo-controls label:first-child{flex:2;min-width:min(100%,250px)}
+.demo-controls select,.demo-controls input{min-width:0;width:100%;background:var(--base);color:var(--ink);border:1px solid var(--line);padding:6px;border-radius:6px;min-height:40px}
+.haz-marker:has(.plan-icon){pointer-events:auto;padding:3px}
+.plan-icon,.plan-icon svg{display:block;width:21px;height:21px}
+@media(max-width:540px){
+ .matrix-head{top:-10px}
+ .route-matrix{padding:10px;font-size:12px}
+ .route-matrix th,.route-matrix td{min-width:105px;padding:6px}
+ .route-matrix th:first-child{min-width:86px;width:27%}
+ .route-matrix thead button{font-size:11px}
+}
+

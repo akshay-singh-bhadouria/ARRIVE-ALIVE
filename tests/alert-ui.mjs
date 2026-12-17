@@ -1,0 +1,207 @@
+import {chromium} from 'playwright'
+import assert from 'node:assert/strict'
+import {mkdir} from 'node:fs/promises'
+
+await mkdir('.check',{recursive:true})
+const browser = await chromium.launch({channel:'chrome'})
+try {
+  const page = await browser.newPage({viewport:{width:1200,height:850}})
+  page.setDefaultTimeout(6000)
+  const errors = [], lookups = []
+  page.on('pageerror',err=>errors.push(err.message))
+  await page.route('**/*.mvt',r=>r.fulfill({status:204}))
+  await page.route('**/api/interpreter',r=>{
+    lookups.push(1)
+    const way=(lat,id,tags)=>({type:'way',id,tags:{highway:'primary',...tags},geometry:[
+      {lon:79.931,lat},{lon:79.933,lat}]})
+    return r.fulfill({json:{elements:[way(23.17,1,{maxspeed:'50'}),way(23.1705,2,{}),way(23.1695,3,{maxspeed:'40'})]}})
+  })
+  await page.addInitScript(()=>{
+    const unsupported=location.search.includes('unsupported')
+    const mock={speech:[],patterns:[],cancels:0,watches:0,clears:0,denied:false}
+    window.mock=mock
+    const api=new EventTarget()
+    const voices=[{localService:false,lang:'hi-IN',name:'Remote Hindi'},{localService:true,lang:'en-IN',name:'English local'}]
+    api.getVoices=()=>voices
+    mock.loadHindi=()=>{voices.push({localService:true,lang:'hi-IN',name:'Hindi local'});api.dispatchEvent(new Event('voiceschanged'))}
+    api.speak=line=>{
+      mock.speech.push({text:line.text,lang:line.lang,voice:line.voice.name,rate:line.rate,volume:line.volume})
+      mock.line=line
+      api.speaking=true
+    }
+    mock.end=()=>{api.speaking=false;mock.line?.onend?.()}
+    mock.error=()=>{api.speaking=false;mock.line?.onerror?.({error:'not-allowed'})}
+    api.cancel=()=>{api.speaking=false;mock.cancels++;mock.line?.onerror?.({error:'canceled'})}
+    Object.defineProperty(window,'speechSynthesis',{value:unsupported?undefined:api})
+    Object.defineProperty(window,'SpeechSynthesisUtterance',{value:unsupported?undefined:class {constructor(text){this.text=text}}})
+    Object.defineProperty(navigator,'vibrate',{value:unsupported?undefined:pattern=>{mock.patterns.push(pattern);return !mock.denied}})
+    Object.defineProperty(navigator,'geolocation',{value:{
+      watchPosition(success,error) {
+        mock.read=(kmh,latitude,accuracy)=>success({coords:{latitude,longitude:79.932,accuracy,heading:90,speed:kmh/3.6},timestamp:Date.now()})
+        mock.lose=()=>error({code:2})
+        return mock.watches++
+      },clearWatch(){mock.clears++},
+    }})
+  })
+  const url=process.env.APP_URL || 'http://127.0.0.1:5173'
+  await page.goto(url)
+  const button=name=>page.getByRole('button',{name,exact:true})
+  const toggle=name=>page.getByRole('switch',{name,exact:true}).click()
+  const open=()=>button('Road Safety').click()
+  const voiceTest=button('Test voice')
+  const vibrationTest=button('Test vibration')
+  const get=()=>page.evaluate(()=>({speech:mock.speech,patterns:mock.patterns,cancels:mock.cancels,watches:mock.watches}))
+  const status=async label=>page.locator('.alert-status').filter({hasText:label}).waitFor()
+  let now=Date.now()
+  async function read(kmh,latitude=23.17,accuracy=4,ms=1000) {
+    await page.clock.setFixedTime(new Date(now+=ms))
+    await page.evaluate(args=>mock.read(...args),[kmh,latitude,accuracy])
+    await page.evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(()=>resolve()))))
+  }
+  await open()
+  await page.screenshot({path:'.check/alert-settings.png'})
+  await voiceTest.click()
+  await page.evaluate(()=>mock.end())
+  await vibrationTest.click()
+  assert.match((await get()).speech[0].text,/voice test/)
+  assert.equal((await get()).speech[0].lang,'en-IN')
+  assert.deepEqual((await get()).patterns,[[100]])
+  assert.equal((await get()).watches,0)
+  await page.getByLabel('Language').selectOption('hi')
+  assert.ok(await voiceTest.isDisabled())
+  await page.getByText('No local Hindi voice').waitFor()
+  await page.evaluate(()=>mock.loadHindi())
+  await page.getByLabel('Voice volume').press('ArrowLeft')
+  await page.getByLabel('Speech rate').press('ArrowRight')
+  await voiceTest.click()
+  const hindi=(await get()).speech.at(-1)
+  assert.equal(hindi.lang,'hi-IN')
+  assert.equal(hindi.rate,1.1)
+  assert.equal(hindi.volume,0.8)
+  assert.match(hindi.text,/जाँच/)
+  await page.evaluate(()=>mock.error())
+  await page.getByText(/Speech blocked/).waitFor()
+  await voiceTest.click()
+  await page.evaluate(()=>mock.end())
+  await button('Enable alerts').click()
+  await read(46)
+  await status('Voice + vibration')
+  const initial=await get()
+  assert.equal(initial.speech.length,3)
+  await read(52)
+  assert.equal((await get()).speech.length,4)
+  assert.match((await get()).speech.at(-1).text,/मानचित्र/)
+  assert.deepEqual((await get()).patterns.at(-1),[200,150,200])
+  await read(54)
+  assert.equal((await get()).speech.length,4)
+  assert.equal((await get()).cancels,initial.cancels)
+  await read(65)
+  assert.equal((await get()).cancels,initial.cancels+1)
+  assert.match((await get()).speech.at(-1).text,/गति चेतावनी/)
+  assert.deepEqual((await get()).patterns.at(-1),[300,150,300,150,300])
+  await page.evaluate(()=>mock.end())
+  for(let i=0;i<5;i++)await read(66,23.17,4,3000)
+  assert.equal((await get()).speech.length,6)
+  await read(40)
+  assert.equal((await get()).patterns.at(-1),0)
+  await open()
+  await toggle('Approaching-limit voice')
+  await button('Done').click()
+  await read(47,23.17,4,5000)
+  assert.match((await get()).speech.at(-1).text,/करीब/)
+  assert.equal((await get()).patterns.at(-1),0)
+  await read(56)
+  await open()
+  assert.ok(await voiceTest.isDisabled())
+  await toggle('Mute alerts')
+  await button('Done').click()
+  await status('Alerts muted')
+  const silent=await get()
+  await read(67)
+  assert.deepEqual(await get(),silent)
+  await page.locator('[data-warning=significant]').waitFor()
+  await open()
+  await toggle('Mute alerts')
+  await toggle('Voice alerts')
+  await button('Done').click()
+  await status('Vibration only')
+  await read(67)
+  await read(67,23.17,40)
+  await status('Monitoring unavailable')
+  assert.equal((await get()).patterns.at(-1),0)
+  await read(67)
+  await read(67,23.1705)
+  await read(67,23.1705)
+  await status('Monitoring unavailable')
+  const missing=await get()
+  await read(67,23.1705)
+  assert.deepEqual(await get(),missing)
+  await open()
+  await toggle('Voice alerts')
+  await toggle('Vibration alerts')
+  await button('Done').click()
+  await read(65,23.1695)
+  await read(65,23.1695)
+  await status('Voice only')
+  await page.evaluate(()=>mock.lose())
+  await status('Monitoring unavailable')
+  assert.ok((await get()).cancels>missing.cancels)
+  await read(63)
+  await status('Voice only')
+  const prior=await get()
+  await page.evaluate(()=>window.dispatchEvent(new Event('pagehide')))
+  assert.equal((await get()).cancels,prior.cancels+1)
+  await page.evaluate(()=>window.dispatchEvent(new Event('pageshow')))
+  assert.equal((await get()).speech.length,prior.speech.length)
+  await read(65)
+  await status('Voice only')
+  await page.setViewportSize({width:320,height:568})
+  await page.screenshot({path:'.check/alert-phone.png'})
+  await open()
+  assert.ok(await page.locator('dialog').evaluate(el=>el.scrollWidth<=el.clientWidth))
+  await page.screenshot({path:'.check/alert-phone-settings.png'})
+  await button('Disable alerts').click()
+  await status('Monitoring unavailable')
+  assert.equal((await get()).watches,1)
+  assert.equal(lookups.length,1)
+  console.log('Mocked outputs: language, local-only, controls, errors, priority, reminders, suppression, mute, GPS loss, visibility and layouts OK')
+
+  // Exercise the real hook lifecycle independently of the mounted app.
+  const cleanup = await page.evaluate(async()=>{
+    const {createRoot,createElement,useEffect,useAlerts}=await import('/tests/alert-harness.ts')
+    const stored=JSON.parse(localStorage.getItem('arrive-alive:alerts:v1'))
+    localStorage.removeItem('arrive-alive:alerts:v1')
+    const root=createRoot(document.createElement('div'))
+    const timestamp=Date.now()
+    const event={timestamp,type:'above',currentKmh:52,limitKmh:50,confidence:'high',roadId:42}
+    const before=mock.cancels
+    await new Promise(resolve=>{
+      function Harness(){
+        useAlerts(true,event,{valid:true,timestamp})
+        useEffect(()=>{setTimeout(resolve,20)},[])
+        return null
+      }
+      root.render(createElement(Harness))
+    })
+    const pattern=mock.patterns.at(-1)
+    root.unmount()
+    return {stored,pattern,stopped:mock.patterns.at(-1),canceled:mock.cancels-before}
+  })
+  assert.equal(cleanup.stored.language,'hi')
+  assert.deepEqual(Object.keys(cleanup.stored).sort(),['approaching','language','muted','rate','vibration','voice','volume'])
+  assert.deepEqual(cleanup.pattern,[200,150,200])
+  assert.equal(cleanup.stopped,0)
+  assert.equal(cleanup.canceled,1)
+  console.log('Unmount cancellation and preferences-only storage OK')
+
+  await page.goto(url+'/?unsupported')
+  await open()
+  assert.ok(await voiceTest.isDisabled() && await vibrationTest.isDisabled())
+  await button('Enable alerts').click()
+  await read(65)
+  await status('Alerts unsupported')
+  await page.locator('[data-warning=significant]').waitFor()
+  assert.equal((await get()).speech.length,0)
+  assert.deepEqual(errors,[])
+  console.log('Unsupported device retains visual warning OK')
+} finally {await browser.close()}

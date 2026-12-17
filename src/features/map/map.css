@@ -1,0 +1,83 @@
+.map {
+  position: relative;
+  overflow: hidden;
+  background: #1a2022;
+  isolation: isolate;
+  --tool: 42px;
+  --margin: 14px;
+}
+.map-surface { position: absolute; inset: 0; }
+.map-tools, .map-notice {
+  position: absolute;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  top: var(--margin);
+}
+.controls { right: var(--margin); }
+.appearance { left: var(--margin); }
+.map-tools button {
+  width: var(--tool);
+  height: var(--tool);
+  display: grid;
+  place-items: center;
+  color: var(--ink);
+}
+.map-tools button + button { border-top: 1px solid var(--line); }
+.map-tools button:hover, .map-tools button:focus-visible { color: var(--accent); background: var(--surface); }
+.map-credit {
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  display: flex;
+  gap: 8px;
+  padding: 3px 8px;
+  background: #101512eb;
+  color: var(--ink);
+  font-size: 11px;
+  border-top-left-radius: 4px;
+}
+.map-credit a:hover { text-decoration: underline; }
+.map-notice {
+  left: 50%;
+  transform: translateX(-50%);
+  max-width: calc(100% - 2 * (var(--margin) + var(--tool) + 8px));
+  font-size: 13px;
+  text-align: center;
+  padding: 8px 12px;
+  align-items: center;
+}
+.map-notice button { color: var(--accent); padding: 6px; font-weight: 700; }
+.map .telemetry { bottom: max(28px, var(--inset)); }
+@media (max-width: 767px) {
+  /* Reserve an unobstructed strip of map, including its credit, above the sheet. */
+  .workspace .planner[data-expanded=true] {
+    position: static;
+    max-height: calc(100dvh - 185px - env(safe-area-inset-top));
+  }
+  .planner[data-expanded=true] + .map:not(:fullscreen) :is(.telemetry,.map-tools) { display: none; }
+  .planner[data-expanded=true] + .map .map-notice {
+    max-width: 95%;
+    top: 4px;
+    left: 50%;
+    transform: translateX(-50%);
+    flex-direction: row;
+    padding: 2px 8px;
+  }
+}
+@media (min-width: 768px) { .map { --margin: 24px; } }
+@media (max-height: 580px) {
+  .map { --margin: 8px; --tool: 36px; }
+  .map-tools { flex-direction: row; }
+  .map-tools button + button { border-top: none; border-left: 1px solid var(--line); }
+  .map-notice { left: 8px; top: 53px; transform: none; max-width: 36%; padding: 4px; font-size: 12px; }
+}
+@media (max-height: 420px) and (min-width: 520px) {
+  .map .controls { left: 8px; right: auto; top: 51px; }
+  .map .map-notice { top: 94px; flex-direction: row; }
+  .map .telemetry { bottom: 24px; }
+}

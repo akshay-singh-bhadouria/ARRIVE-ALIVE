@@ -1,0 +1,23 @@
+.telemetry dl { display: grid; grid-template-columns: 44% 28% 28%; }
+.speedometer { text-align: center; color: var(--muted); }
+.speedometer svg { height: 70px; width: 100%; display: block; }
+.speedometer text { text-anchor: middle; fill: currentColor; font-variant-numeric: tabular-nums; }
+.dial-track, .dial-progress { fill: none; stroke: var(--line); stroke-width: 6; stroke-linecap: round; }
+.dial-progress { stroke: var(--accent); }
+.speedometer .dial-value { fill: var(--ink); font-size: 40px; font-weight: 780; letter-spacing: -1.5px; }
+.dial-unit { font-size: 12px; font-weight: 550; }
+.dial-end { font-size: 11px; font-weight: 550; }
+.speed-source { display: block; font-size: 11px; font-weight: 650; line-height: 16px; }
+.speedometer:is([data-state=native],[data-state=estimate]) .speed-source { color: var(--accent); }
+.speedometer:is([data-state=low],[data-state=stale]) .speed-source { color: var(--warning); }
+.telemetry .telemetry-meta { display: flex; align-items: center; justify-content: space-between; gap: 4px;
+  padding: 0 10px; font-size: 11px; color: var(--muted); border-top: 1px solid var(--line); }
+.gps-accuracy { display: flex; align-items: center; gap: 5px; font-variant-numeric: tabular-nums; }
+@media (min-width: 768px) and (min-height: 681px) {
+  .speedometer svg { height: 88px; }
+  .speed-source { font-size: 12px; }
+  .telemetry .telemetry-meta { font-size: 12px; padding-inline: 14px; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .dial-progress[opacity="1"] { transition: stroke-dashoffset 180ms ease-out; }
+}

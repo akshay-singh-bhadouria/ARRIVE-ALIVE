@@ -1,0 +1,41 @@
+.planner .location { gap: 0; padding-inline: 11px 4px; }
+.location > svg { margin-right: 9px; }
+.location:focus-within { border-color: var(--accent); }
+.location input:focus-visible { outline: 0; }
+.location input { text-overflow: ellipsis; }
+.location[data-selected=true] { border-color: #61794b; }
+.location button, .search-results button { color: var(--muted); }
+.location button { flex: none; display: grid; place-items: center; width: 33px; height: 40px; }
+.location button:hover, .search-results button:hover, .swap:enabled:hover { color: var(--accent); }
+.planner .swap { right: 39px; padding: 7px; }
+.planner .swap:disabled { color: var(--muted); }
+.gps-source { display: flex; align-items: center; gap: 8px; font-weight: 600; font-size: 13px; color: var(--accent); min-height: 42px; }
+.planner .find { margin-top: 6px; }
+.search-results { margin-bottom: 16px; padding-top: 6px; border-top: 1px solid var(--line); }
+.search-results > div:first-child button { padding: 8px; }
+.search-results p { padding: 8px 0; font-size: 13px; color: var(--muted); }
+.search-results .retry { color: var(--accent); min-height: 36px; }
+#places { max-height: min(36dvh, 328px); overflow: auto; }
+#places button {
+  display: flex;
+  width: 100%;
+  padding: 11px 9px;
+  text-align: left;
+  align-items: center;
+  border-radius: 6px;
+  gap: 11px;
+}
+#places svg { flex: none; }
+#places button:hover { background: var(--surface); }
+#places button[aria-selected=true] { color: var(--accent); background: #b8ee6512; box-shadow: inset 2px 0 var(--accent); }
+#places span { min-width: 0; overflow-wrap: anywhere; }
+#places strong, #places small { display: block; }
+#places strong { color: var(--ink); font-weight: 600; }
+#places small { color: var(--muted); margin-top: 2px; font-size: 12px; }
+.search-credit { padding-top: 10px; font-size: 11px; color: var(--muted); }
+.search-credit a:hover { text-decoration: underline; }
+@media (max-width: 767px) {
+  .location input { font-size: 16px; }
+  .planner h1 { position: sticky; top: 0; background: var(--panel); z-index: 1; }
+  .planner:has(.search-results) h1 { position: static; }
+}

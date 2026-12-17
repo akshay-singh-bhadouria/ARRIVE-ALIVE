@@ -1,0 +1,53 @@
+{
+  "name": "arrive-alive",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "test:comparison": "node --test tests/comparison.mjs tests/phase15b.mjs && node tests/comparison-ui.mjs",
+    "test:hazards": "node --test tests/hazards.mjs tests/animals.mjs && node tests/hazards-ui.mjs",
+    "test:blackspots": "node --test tests/blackspots.mjs && node tests/blackspots-ui.mjs",
+    "test:night": "node --test tests/night.mjs && node tests/night-ui.mjs",
+    "test:signage": "node --test tests/signage.mjs && node tests/signage-ui.mjs",
+    "test:curves": "node --test tests/curves.mjs && node tests/curve-ui.mjs",
+    "test:advisory": "node --test tests/advisory.mjs && node tests/advisory-ui.mjs",
+    "dev": "node scripts/vite.mjs",
+    "build": "npm run typecheck && node scripts/vite.mjs build",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint src",
+    "preview": "node scripts/vite.mjs preview",
+    "test:layout": "node tests/layout.mjs",
+    "test:map": "node tests/map.mjs",
+    "test:location": "node tests/location.mjs",
+    "test:search": "node tests/search.mjs",
+    "test:routing": "node tests/routing.mjs",
+    "test:speed": "node --test tests/speed.mjs && node tests/speedometer.mjs",
+    "test:safety": "node --test tests/safety.mjs && node tests/road-ui.mjs",
+    "test:alerts": "node --test tests/alerts.mjs && node tests/alert-ui.mjs"
+  },
+  "dependencies": {
+    "@fontsource-variable/dm-sans": "^5",
+    "lucide-react": "^0.468.0",
+    "maplibre-gl": "^5.24.2",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "@vitejs/plugin-react": "4.7.0",
+    "autoprefixer": "^10",
+    "eslint": "^10",
+    "playwright": "^1.58.2",
+    "postcss": "^8",
+    "tailwindcss": "^3.4.19",
+    "typescript": "~5.9.3",
+    "typescript-eslint": "^8.56",
+    "vite": "6.4.6"
+  },
+  "overrides": {
+    "esbuild": "npm:esbuild-wasm@0.25.12",
+    "rollup": "npm:@rollup/wasm-node@4"
+  }
+}

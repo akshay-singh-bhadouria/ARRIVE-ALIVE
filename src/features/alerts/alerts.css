@@ -1,0 +1,42 @@
+.safety-dialog:has(.alert-settings) { padding: 18px 20px 0; width: min(440px, 94vw); max-height: 92dvh; }
+.safety-dialog .context { margin: 10px 0; font-size: 12px; line-height: 1.45; }
+.safety-dialog form { position: sticky; bottom: 0; background: var(--panel); padding: 10px 0; border-top: 1px solid var(--line); }
+.alert-settings { border-top: 1px solid var(--line); }
+.alert-settings summary, .alert-prefs label, .alert-tests button, .alert-status {
+  display: flex; align-items: center; gap: 8px;
+}
+.alert-settings summary, .alert-prefs label { justify-content: space-between; min-height: 42px; font-size: 13px; }
+.alert-settings summary { list-style: none; font-weight: 700; cursor: pointer; }
+.alert-settings summary::-webkit-details-marker { display:none; }
+.alert-settings[open] summary svg { transform: rotate(180deg); }
+.alert-prefs { padding: 0 0 12px; }
+.alert-prefs small { display: block; font-weight: 400; color: var(--muted); font-size: 12px; overflow-wrap: anywhere; }
+.alert-prefs > small { margin-top: 7px; }
+.alert-prefs input, .alert-prefs select { cursor: pointer; accent-color: var(--accent); }
+.alert-prefs input[type=checkbox] {
+  appearance: none; width: 36px; height: 21px; flex: none;
+  border-radius: 15px; background: #4d5b50; padding: 3px;
+}
+.alert-prefs input[type=checkbox]::after {
+  display: block; content: ''; width: 15px; height: 15px; border-radius: 50%; background: var(--ink);
+}
+.alert-prefs input:checked { background: var(--accent); }
+.alert-prefs input:checked::after { transform: translateX(15px); background: var(--base); }
+.alert-prefs input:focus-visible { outline-offset: 3px; }
+.alert-prefs input[type=range] { width: 42%; margin-left: auto; height: 32px; }
+.alert-prefs output { min-width: 40px; text-align: right; font-variant-numeric: tabular-nums; }
+.alert-prefs select { background: var(--surface); border-radius: 6px; padding: 6px 9px; }
+.alert-tests { display: flex; gap: 8px; margin-top: 6px; }
+.alert-settings .alert-tests button {
+  flex: 1; justify-content: center; border: 1px solid var(--line);
+  background: var(--surface); color: var(--ink); padding: 0 4px; font-size: 12px;
+}
+.alert-settings .alert-tests button:hover:enabled { color: var(--accent); }
+.alert-prefs :disabled { opacity: .5; cursor: not-allowed; }
+.alert-status { justify-content: center; color: var(--muted); font-size: 11px; gap: 5px; }
+.telemetry[data-warning] .alert-status { line-height: 1.2; padding: 0 4px; flex-direction: column; }
+.telemetry[data-warning] .alert-status svg { width: 18px; height: 18px; }
+@media (max-width: 360px) {
+  .safety-dialog:has(.alert-settings) { padding-inline: 12px; }
+  .alert-tests button { gap: 4px; }
+}
