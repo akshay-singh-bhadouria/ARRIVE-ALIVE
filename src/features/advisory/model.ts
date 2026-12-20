@@ -1,7 +1,7 @@
 import type { Limit, Match } from '../safety/types'
 import type { Measurement } from '../speed/measurement'
 
-// Uncalibrated hackathon assumptions. See ADVISORY.md before changing rules.
+// Uncalibrated hackathon assumptions. See docs/phases/ADVISORY.md before changing rules.
 export const rules = {
   version:'P9.1', noLimitKmh:45, narrowM:4, narrowLaneM:2.8,
   narrow:0.8, unpaved:0.75, rough:0.75, calming:0.65, junction:0.7,

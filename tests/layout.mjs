@@ -39,7 +39,7 @@ try {
       await panel.click()
       assert.equal(await page.locator('#plan').isVisible(), false)
     }
-    assert.equal(await page.locator('header button:enabled:not(.safety-control,.report-control),.find:enabled').count(), 0)
+    assert.equal(await page.locator('header button:enabled:not(.safety-control,.report-control,.sos),.find:enabled').count(), 0)
     assert.ok(await page.getByRole('button',{name:'Report Hazard'}).isVisible())
     assert.ok(await page.locator('.safety-control').isEnabled())
     assert.equal(await page.locator('.planner input:enabled').count(), 2)

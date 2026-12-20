@@ -13,7 +13,7 @@
     "test:advisory": "node --test tests/advisory.mjs && node tests/advisory-ui.mjs",
     "dev": "node scripts/vite.mjs",
     "build": "npm run typecheck && node scripts/vite.mjs build",
-    "typecheck": "tsc --noEmit",
+    "typecheck": "tsc --noEmit && tsc -p api",
     "lint": "eslint src",
     "preview": "node scripts/vite.mjs preview",
     "test:layout": "node tests/layout.mjs",
@@ -23,10 +23,14 @@
     "test:routing": "node tests/routing.mjs",
     "test:speed": "node --test tests/speed.mjs && node tests/speedometer.mjs",
     "test:safety": "node --test tests/safety.mjs && node tests/road-ui.mjs",
-    "test:alerts": "node --test tests/alerts.mjs && node tests/alert-ui.mjs"
+    "test:alerts": "node --test tests/alerts.mjs && node tests/alert-ui.mjs",
+    "test:village": "node tests/village-ui.mjs",
+    "data:nahra": "node scripts/build-nahra-data.mjs",
+    "db:setup": "node scripts/db-setup.mjs"
   },
   "dependencies": {
     "@fontsource-variable/dm-sans": "^5",
+    "@neondatabase/serverless": "^1.2.2",
     "lucide-react": "^0.468.0",
     "maplibre-gl": "^5.24.2",
     "react": "^19.2.0",
@@ -34,6 +38,7 @@
   },
   "devDependencies": {
     "@eslint/js": "^10",
+    "@types/node": "^24.19.5",
     "@types/react": "^19",
     "@types/react-dom": "^19",
     "@vitejs/plugin-react": "4.7.0",

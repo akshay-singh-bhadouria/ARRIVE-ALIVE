@@ -7,3 +7,10 @@ dist/
 .env.*
 !.env.example
 *.local
+submission/build/
+__pycache__/
+
+.vercel
+
+# Hackathon brief (not ours to redistribute)
+6b1a6a2a00aba_online_hackathon_submission_guidelines_1.pdf

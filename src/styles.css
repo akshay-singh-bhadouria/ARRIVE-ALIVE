@@ -42,7 +42,7 @@ nav > * {
   color: var(--muted);
   border-bottom: 2px solid transparent;
 }
-nav a { color: var(--accent); border-color: currentColor; }
+nav [aria-current=page] { color: var(--accent); border-color: currentColor; }
 .status { font-size: 11px; margin-right: 12px; white-space: nowrap; }
 .sos { background: var(--emergency); font-size: 13px; font-weight: 800; color: white; padding: 0 11px; height: 36px; border-radius: 6px; }
 .workspace { display: grid; grid-template-rows: minmax(0, 1fr) auto; min-height: 0; position: relative; }
@@ -163,3 +163,18 @@ h1 svg { transition: transform .18s; }
   h1 button { height: 52px; }
 }
 
+/* Five nav items (Navigate, Drive, Panchayat + safety controls): keep one line on mid widths. */
+nav > * { white-space: nowrap; }
+@media (min-width: 768px) and (max-width: 1279px) {
+  nav { gap: 14px; }
+  nav > * svg { display: none; }
+}
+@media (min-width: 768px) and (max-width: 960px) {
+  nav { gap: 10px; }
+  nav > * { font-size: 12.5px; padding-inline: 2px; }
+}
+@media (max-width: 767px) {
+  nav { overflow-x: auto; scrollbar-width: none; }
+  header nav > * { font-size: 11.5px; padding-inline: 5px; }
+  nav > * svg { display: none; }
+}

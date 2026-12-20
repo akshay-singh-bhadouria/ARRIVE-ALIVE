@@ -25,7 +25,7 @@ nav .report-control svg,.hazard-dialog .haz-amber,.hazard-dialog [role=alert]{co
 @media(max-width:1120px){nav>button:disabled{display:none}}
 @media(max-width:880px){header nav>*{font-size:12px;gap:4px;padding-inline:0}}
 @media(max-width:810px){header nav>* svg{display:none}}
-@media(max-width:767px){header nav>* svg{display:block}.workspace:has(.pick-hazard) .planner{display:none}}
+@media(max-width:767px){header nav>* svg{display:none}.workspace:has(.pick-hazard) .planner{display:none}}
 @media(max-width:359px){header nav>*{font-size:11px}header nav a svg{display:none}}
 .safety-dialog.hazard-dialog{width:min(500px,95vw);padding:16px;max-height:94dvh;overflow:auto;font-size:13px;overscroll-behavior:contain}
 .hazard-dialog p{margin:6px 0;line-height:1.4}

@@ -1,0 +1,445 @@
+{
+ "version": 0.6,
+ "generator": "Overpass API 0.7.62.4 2390de5a",
+ "osm3s": {
+  "timestamp_osm_base": "2026-12-20T12:56:06Z",
+  "copyright": "The data included in this document is from www.openstreetmap.org. The data is made available under ODbL."
+ },
+ "elements": [
+  {
+   "type": "node",
+   "id": 7014756701,
+   "lat": 23.1605824,
+   "lon": 79.9285506,
+   "tags": {
+    "addr:district": "Jabalpur",
+    "addr:full": "Opposite Little Kingdom School, Home Science College Road,Napier Town",
+    "addr:postcode": "482001",
+    "addr:state": "Madhya Pradesh",
+    "amenity": "hospital",
+    "name": "Aditya Superspeciality Hospital and Trauma Centre",
+    "source": "OpenGovernmentData"
+   }
+  },
+  {
+   "type": "node",
+   "id": 7015262912,
+   "lat": 23.163922,
+   "lon": 79.9392378,
+   "tags": {
+    "addr:district": "Jabalpur",
+    "addr:full": "Africana Napier Town Next To Income Tax",
+    "addr:postcode": "482001",
+    "addr:state": "Madhya Pradesh",
+    "amenity": "hospital",
+    "name": "Medical City Silver Oak",
+    "source": "OpenGovernmentData"
+   }
+  },
+  {
+   "type": "node",
+   "id": 7105480756,
+   "lat": 23.2829659,
+   "lon": 79.9936156,
+   "tags": {
+    "addr:block": "Panagar",
+    "addr:district": "Jabalpur",
+    "addr:full": "Near Govt. School",
+    "addr:landmark": "Near Govt. School",
+    "addr:postcode": "483220",
+    "addr:state": "Madhya Pradesh",
+    "addr:street": "Jagmohan Ward",
+    "addr:subdistrict": "Panagar",
+    "contact:phone": "0761-2350700",
+    "description": "Community Health Center",
+    "healthcare": "centre",
+    "locality": "Urban",
+    "name": "CHC Panagar",
+    "source": "OpenGovernmentData"
+   }
+  },
+  {
+   "type": "node",
+   "id": 7105915428,
+   "lat": 23.172221,
+   "lon": 79.9363558,
+   "tags": {
+    "addr:block": "Jabalpur",
+    "addr:district": "Jabalpur",
+    "addr:full": "Seth Govinddas Hospital",
+    "addr:landmark": "District Hospital",
+    "addr:postcode": "482001",
+    "addr:state": "Madhya Pradesh",
+    "addr:street": "Chhoti Omti",
+    "addr:subdistrict": "Jabalpur",
+    "amenity": "hospital",
+    "contact:phone": "0761-2622202",
+    "description": "District Hospital",
+    "locality": "Urban",
+    "name": "District Hospital (Victoria) Jabalpur",
+    "source": "OpenGovernmentData"
+   }
+  },
+  {
+   "type": "node",
+   "id": 7106710042,
+   "lat": 23.1951179,
+   "lon": 79.9913478,
+   "tags": {
+    "addr:block": "Jabalpur",
+    "addr:district": "Jabalpur",
+    "addr:full": "Subhash Ward",
+    "addr:postcode": "482001",
+    "addr:state": "Madhya Pradesh",
+    "addr:street": "Near Roberson Lack",
+    "addr:subdistrict": "Jabalpur",
+    "amenity": "hospital",
+    "description": "Government hospital",
+    "name": "Government hospital Ranjhi",
+    "source": "OpenGovernmentData"
+   }
+  },
+  {
+   "type": "node",
+   "id": 7107619843,
+   "lat": 23.2792424,
+   "lon": 79.8608717,
+   "tags": {
+    "addr:block": "Panagar",
+    "addr:district": "Jabalpur",
+    "addr:full": "VILLAGE BELKHADU",
+    "addr:landmark": "Village Belkhadu",
+    "addr:postcode": "482001",
+    "addr:state": "Madhya Pradesh",
+    "addr:street": "Village Belkhadu",
+    "addr:subdistrict": "Panagar",
+    "contact:phone": "9479883741",
+    "description": "Primary Health Centre",
+    "healthcare": "centre",
+    "locality": "Village Belkhadu",
+    "name": "PHC Belkhadu",
+    "source": "OpenGovernmentData"
+   }
+  },
+  {
+   "type": "node",
+   "id": 7113171988,
+   "lat": 23.2837826,
+   "lon": 79.6947974,
+   "tags": {
+    "addr:block": "Patan",
+    "addr:district": "Jabalpur",
+    "addr:full": "COMMUNITY HEALTH CENTRE",
+    "addr:landmark": "Beside Govt Boys Higher Secondry School",
+    "addr:postcode": "483113",
+    "addr:state": "Madhya Pradesh",
+    "addr:street": "Thapak Ward",
+    "addr:subdistrict": "Patan",
+    "contact:phone": "7621220940",
+    "description": "Community Health Center",
+    "healthcare": "centre",
+    "locality": "Urban",
+    "name": "CHC Patan",
+    "source": "OpenGovernmentData"
+   }
+  },
+  {
+   "type": "node",
+   "id": 7288502756,
+   "lat": 23.1385251,
+   "lon": 79.6723633,
+   "tags": {
+    "addr:district": "Shahpura",
+    "addr:full": "Shahpura, Jabalpur",
+    "addr:postcode": "483119",
+    "addr:state": "Madhya Pradesh",
+    "amenity": "hospital",
+    "name": "Lucky Star Hospital and Health Care Centre",
+    "source": "OpenGovernmentData"
+   }
+  },
+  {
+   "type": "node",
+   "id": 7288793853,
+   "lat": 23.2998347,
+   "lon": 79.6616545,
+   "tags": {
+    "addr:district": "Gadaghat",
+    "addr:full": "Gadaghat",
+    "addr:postcode": "483113",
+    "addr:state": "Madhya Pradesh",
+    "amenity": "hospital",
+    "name": "Hospital Gadaghat Patan",
+    "source": "OpenGovernmentData"
+   }
+  },
+  {
+   "type": "node",
+   "id": 7592011047,
+   "lat": 23.1356047,
+   "lon": 79.6574879,
+   "tags": {
+    "addr:district": "Bhitoni",
+    "addr:full": "Shahpur",
+    "addr:postcode": "483119",
+    "addr:state": "Madhya Pradesh",
+    "description": "Community Health Centre",
+    "healthcare": "centre",
+    "name": "Community Health Centre, Shahpura",
+    "source": "Local Knowledge"
+   }
+  },
+  {
+   "type": "node",
+   "id": 9730251321,
+   "lat": 23.2625199,
+   "lon": 79.7437048,
+   "tags": {
+    "name": "Udna",
+    "place": "village"
+   }
+  },
+  {
+   "type": "node",
+   "id": 9730271894,
+   "lat": 23.2261045,
+   "lon": 79.6754694,
+   "tags": {
+    "name": "Singori",
+    "place": "village"
+   }
+  },
+  {
+   "type": "node",
+   "id": 11402878190,
+   "lat": 23.2555469,
+   "lon": 79.734134,
+   "tags": {
+    "name": "Bhondra",
+    "place": "village"
+   }
+  },
+  {
+   "type": "node",
+   "id": 11402878191,
+   "lat": 23.224967,
+   "lon": 79.7426263,
+   "tags": {
+    "name": "Umariya",
+    "place": "village"
+   }
+  },
+  {
+   "type": "node",
+   "id": 11402878192,
+   "lat": 23.2301973,
+   "lon": 79.7446492,
+   "tags": {
+    "name": "Pipariya",
+    "place": "village"
+   }
+  },
+  {
+   "type": "node",
+   "id": 11402878193,
+   "lat": 23.2369766,
+   "lon": 79.7113175,
+   "tags": {
+    "name": "Khaira",
+    "place": "village"
+   }
+  },
+  {
+   "type": "node",
+   "id": 11402878194,
+   "lat": 23.2344799,
+   "lon": 79.7252588,
+   "tags": {
+    "name": "Amarpur",
+    "place": "village"
+   }
+  },
+  {
+   "type": "node",
+   "id": 11402878195,
+   "lat": 23.2203016,
+   "lon": 79.7047386,
+   "tags": {
+    "name": "Gwari",
+    "place": "village"
+   }
+  },
+  {
+   "type": "node",
+   "id": 11402878196,
+   "lat": 23.2171671,
+   "lon": 79.7257509,
+   "tags": {
+    "name": "Kumgawan",
+    "place": "village"
+   }
+  },
+  {
+   "type": "node",
+   "id": 11402878197,
+   "lat": 23.2006197,
+   "lon": 79.7253317,
+   "tags": {
+    "name": "Jamuniyan",
+    "place": "village"
+   }
+  },
+  {
+   "type": "node",
+   "id": 11402878198,
+   "lat": 23.1962459,
+   "lon": 79.6818128,
+   "tags": {
+    "name": "Raiyakhera",
+    "place": "village"
+   }
+  },
+  {
+   "type": "node",
+   "id": 11402878199,
+   "lat": 23.1933483,
+   "lon": 79.6840908,
+   "tags": {
+    "name": "Tikri",
+    "place": "village"
+   }
+  },
+  {
+   "type": "node",
+   "id": 11402878200,
+   "lat": 23.192674,
+   "lon": 79.6908702,
+   "tags": {
+    "name": "Sahsan",
+    "place": "village"
+   }
+  },
+  {
+   "type": "node",
+   "id": 11402878201,
+   "lat": 23.2076542,
+   "lon": 79.7011303,
+   "tags": {
+    "name": "Dhaneta",
+    "place": "village"
+   }
+  },
+  {
+   "type": "node",
+   "id": 11402878202,
+   "lat": 23.2099504,
+   "lon": 79.6646458,
+   "tags": {
+    "name": "Bhuwanra",
+    "place": "village"
+   }
+  },
+  {
+   "type": "node",
+   "id": 11402878203,
+   "lat": 23.2033898,
+   "lon": 79.6499572,
+   "tags": {
+    "name": "Khapra",
+    "place": "village"
+   }
+  },
+  {
+   "type": "node",
+   "id": 11402878221,
+   "lat": 23.2617795,
+   "lon": 79.6673794,
+   "tags": {
+    "name": "Rimjha",
+    "place": "village"
+   }
+  },
+  {
+   "type": "node",
+   "id": 11402878222,
+   "lat": 23.2657705,
+   "lon": 79.6949888,
+   "tags": {
+    "name": "Suraiya",
+    "place": "village"
+   }
+  },
+  {
+   "type": "node",
+   "id": 11403026768,
+   "lat": 23.2125929,
+   "lon": 79.7511552,
+   "tags": {
+    "addr:postcode": "483053",
+    "name": "Baroda Chhenri",
+    "place": "village",
+    "postal_code": "483053"
+   }
+  },
+  {
+   "type": "node",
+   "id": 11403092770,
+   "lat": 23.2075266,
+   "lon": 79.7679395,
+   "tags": {
+    "name": "Chhenri",
+    "place": "village"
+   }
+  },
+  {
+   "type": "node",
+   "id": 11403610948,
+   "lat": 23.1909975,
+   "lon": 79.6671972,
+   "tags": {
+    "name": "Pipariya",
+    "place": "village"
+   }
+  },
+  {
+   "type": "node",
+   "id": 11403610949,
+   "lat": 23.1669053,
+   "lon": 79.6934762,
+   "tags": {
+    "name": "Ghunsor",
+    "place": "village"
+   }
+  },
+  {
+   "type": "node",
+   "id": 11403610951,
+   "lat": 23.1731926,
+   "lon": 79.7156184,
+   "tags": {
+    "name": "Tipra",
+    "place": "village"
+   }
+  },
+  {
+   "type": "node",
+   "id": 11403610952,
+   "lat": 23.1831611,
+   "lon": 79.7102423,
+   "tags": {
+    "name": "Noni",
+    "place": "village"
+   }
+  },
+  {
+   "type": "node",
+   "id": 11403610953,
+   "lat": 23.1846919,
+   "lon": 79.7455968,
+   "tags": {
+    "name": "Gararpipariya",
+    "place": "village"
+   }
+  }
+ ]
+}
