@@ -42,3 +42,16 @@ The heeding driver is a model that obeys every alert. This demonstrates timing a
 ## Not tested
 
 Real moving-vehicle GPS accuracy, real accelerometer crash detection, Hindi TTS availability across Android devices, and multi-user sync over a network. These are planned for the pilot.
+
+## Live database sync (`tests/cloud-sync.mjs`, 20 Dec 2026)
+
+Run against the production deployment https://arrive-alive-six.vercel.app (Vercel functions in sin1, Neon Postgres free tier in Singapore) from the team's laptop. Three separate browser contexts that share no storage, so every update had to travel through `/api/ops` and the database.
+
+| Hop | Time until visible on the other device |
+|---|---|
+| Phone one-tap report → Panchayat live feed | 1.8 s |
+| Panchayat broadcast → phone alert log | 1.3 s |
+| Phone crash detection → Panchayat emergency banner | 2.3 s |
+| Panchayat "Reset demo data" → third device | 4.1 s |
+
+A third device opened after the crash replayed the full state from the database, including the active emergency. Result: **pass**. Latency is dominated by the 2 s polling interval.

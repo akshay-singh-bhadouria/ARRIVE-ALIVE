@@ -8,8 +8,9 @@ Team: **Akshay Singh Bhadouria** and **Aditya Pratap Singh Tomar**
 
 | Deliverable | Link |
 |---|---|
-| Demo video (≤ 2 min) | `ADD GOOGLE DRIVE LINK` |
-| Pitch deck | [`submission/ArriveAlive_PitchDeck.pdf`](submission/ArriveAlive_PitchDeck.pdf) · [`.pptx`](submission/ArriveAlive_PitchDeck.pptx) · `ADD GOOGLE DRIVE LINK` |
+| **Live app** | **https://arrive-alive-six.vercel.app** (Panchayat desk: [`#/panchayat`](https://arrive-alive-six.vercel.app/#/panchayat) · Driver app: [`#/drive`](https://arrive-alive-six.vercel.app/#/drive)) |
+| Source code | https://github.com/akshay-singh-bhadouria/ARRIVE-ALIVE |
+| Pitch deck (15 slides) | [`submission/ArriveAlive_PitchDeck.pdf`](submission/ArriveAlive_PitchDeck.pdf) · [`.pptx`](submission/ArriveAlive_PitchDeck.pptx) |
 | Idea submission | [`submission/ArriveAlive_IdeaSubmission.pdf`](submission/ArriveAlive_IdeaSubmission.pdf) · [`.docx`](submission/ArriveAlive_IdeaSubmission.docx) |
 
 ---
@@ -58,12 +59,14 @@ The loop: **drivers report → Panchayat fixes and broadcasts → drivers get fe
 - **Risk index** (`src/data/risk.ts`), out of 100: speeding 30 (share of trips over the limit + 85th-percentile excess), crash history 25 (fatal ×10, grievous ×5, minor ×2), open hazards 20 (severity × 2.5), unsigned sharp curves 10, surface/lighting/condition 10, vulnerable-user exposure 5. Bands: ≥55 Critical, ≥38 High, ≥20 Moderate. Resolving a hazard lowers the score immediately.
 - **Action plan:** each hazard type maps to a countermeasure with an indicative cost, funding source and crash-modification factor (CMF). Priority = (1 − CMF) × road risk ÷ cost in lakh ₹.
 - **Driver alert engine** (`src/village/DriveDemo.tsx`): the look-ahead distance is `max(140 m, 7 s × v + v²/5)`, and each hazard, curve or blackspot is announced once. The zone limit is the **lowest** of the overlapping zones. Overspeed alerts repeat every 6 s while over the limit and are logged to the Panchayat once per zone. In the demo, the position advances along the real road geometry at the simulated speed; the live version (`#/`, Navigate) uses phone GPS with map-matching, OSM speed limits, curve prediction, night and signage logic and local voice alerts.
-- **Sync:** the demo stores state in `localStorage` and syncs across browser tabs, so the portal and the driver app update each other live on one laptop. Production swaps `src/data/store.ts` for a small API (PostGIS + push notifications).
+- **Live sync and database:** every action (report, status change, overspeed event, SOS, broadcast) is a small JSON event. `src/data/store.ts` applies it on the device at once and posts it to `/api/ops` (a Vercel function), which appends it to the `ops` table in **Neon Postgres** inside a locked transaction, so events get a strict order. Every device polls `/api/ops?after=<seq>` every 2 s and replays new events through the same pure reducer (`src/data/reducer.ts`), so the phone and the Panchayat laptop always reach the same state. Measured on the live deployment between two separate browsers: phone report → desk 1.8 s, desk broadcast → phone 1.3 s, crash → desk 2.3 s. The reference data (roads, curves, hazards, crashes, facilities, villages, responders) is also loaded into Postgres tables by `npm run db:setup`, with a `road_risk_inputs` view. Without the API (plain `npm run dev`, or no network) the store falls back to `localStorage` and syncs between tabs, so the demo also runs offline.
 - **Emergency** (`src/village/Emergency.tsx`): finds the nearest facility with an ambulance, the nearest trauma-capable facility and the nearest 3 responders (road distance ≈ 1.3 × straight line, 42 km/h average + 4 min dispatch), then creates an incident visible on the Panchayat desk.
 
 ## 4. Setup and run
 
-Requirements: **Node.js 20+** (tested on Node 26) and npm. Windows, macOS or Linux.
+**Quickest:** open the live app, https://arrive-alive-six.vercel.app, on a phone (`#/drive`) and a laptop (`#/panchayat`). They share one database.
+
+**Locally:** requires **Node.js 20+** (tested on Node 26) and npm. Windows, macOS or Linux.
 
 ```bash
 npm install
@@ -95,10 +98,24 @@ npm run build          # typecheck + production build into dist/
 npm run preview        # serve the production build
 npm run data:nahra     # regenerate src/data/nahra.generated.ts from data/osm/*.json
 npm run test:village   # end-to-end test of all three verticals (needs `npm run dev -- --host 127.0.0.1`)
+node tests/cloud-sync.mjs   # two-device sync test against the live deployment (or pass a URL)
 npm run test:speed     # …and the other existing test:* suites (see package.json)
 ```
 
-Optional configuration for the live Navigate view is in `.env.example` (OSRM routing and Overpass endpoints). The village views need no keys and no backend.
+`npm run dev` runs the app without the API, in offline mode (data kept in the browser). The Panchayat desk shows which mode it is in: **"Live · Neon Postgres"** or **"Offline demo · this browser only"**.
+
+**With the database (your own deployment):**
+
+```bash
+npx vercel link                                   # create/link a Vercel project
+npx vercel install neon                           # Neon Postgres via Vercel Marketplace (sets DATABASE_URL)
+npx vercel env pull .env.local
+npm run db:setup                                  # create tables + load the Nahra dataset
+npx vercel deploy --prod                          # static app + /api functions
+npx vercel dev                                    # or run app + API locally
+```
+
+Optional configuration for the live Navigate view is in `.env.example` (OSRM routing and Overpass endpoints).
 
 ## 5. Data and components
 
@@ -120,6 +137,8 @@ Optional configuration for the live Navigate view is in `.env.example` (OSRM rou
 | Lucide icons | ISC |
 | DM Sans font | OFL |
 | Playwright (tests) | Apache-2.0 |
+| `@neondatabase/serverless` (Postgres driver) | MIT |
+| Hosting and database | Vercel (app + functions), Neon Postgres (free tier) |
 | Map data | © OpenStreetMap contributors (ODbL) |
 | Vector tiles | vector.openstreetmap.org |
 | Routing (Navigate view) | OSRM / routing.openstreetmap.de |
@@ -133,6 +152,7 @@ No hardware is needed: drivers use their existing Android phone. An optional ₹
 | Suite | What it checks | Result |
 |---|---|---|
 | `tests/village-ui.mjs` | All 3 verticals end to end: full drive ×3, report → portal, fix → alert suppressed, broadcast → driver, crash → incident on portal, header SOS | **Pass (7/7 checks)** |
+| `tests/cloud-sync.mjs` | Live deployment, 3 separate browsers sharing no storage: phone report → desk, desk broadcast → phone, crash → desk, late-joining device replays state, reset | **Pass** (1.3–2.3 s per hop) |
 | `npm run test:layout` | Header/map/panel layout at 9 viewports, 320 px to 1440 px | **Pass** |
 | Existing engine suites: `speed, safety, alerts, curves, signage, night, blackspots, hazards, comparison, advisory, map, location, search, routing` | Live-GPS engine (unit + browser tests with simulated GPS, roads, speech) | See [`docs/TEST_RESULTS.md`](docs/TEST_RESULTS.md) |
 
@@ -156,13 +176,14 @@ No hardware is needed: drivers use their existing Android phone. An optional ₹
 - **Voice:** Hindi alerts need a Hindi TTS voice on the device; the app falls back to text and vibration.
 - **Risk score and costs** are a prioritisation heuristic with indicative costs and international CMFs. They are **not** a validated crash-prediction model for Indian rural roads.
 - **Data:** hazards, crashes, telemetry, responders and facility capabilities at the pilot site are **demo values**. Facility phone numbers come from OSM and must be verified.
-- **Sync:** the demo uses browser storage. Multi-user production needs the backend described below and offline-first caching for low-connectivity villages.
+- **Sync:** polling every 2 s, not push; a phone in the background does not get broadcasts until it is opened. The demo API has **no login**, so anyone with the link can add events or reset the demo data. Production needs Panchayat accounts, push notifications and offline queuing for low-connectivity villages.
 
 ## 7. Demo and pitch links
 
-- Demo video (2 min): `ADD GOOGLE DRIVE LINK`
-- Pitch deck: [`submission/ArriveAlive_PitchDeck.pdf`](submission/ArriveAlive_PitchDeck.pdf) (editable: [`.pptx`](submission/ArriveAlive_PitchDeck.pptx)) · Drive: `ADD GOOGLE DRIVE LINK`
-- Idea submission: [`submission/ArriveAlive_IdeaSubmission.pdf`](submission/ArriveAlive_IdeaSubmission.pdf)
+- Live app: https://arrive-alive-six.vercel.app
+- Source code: https://github.com/akshay-singh-bhadouria/ARRIVE-ALIVE
+- Pitch deck: [`submission/ArriveAlive_PitchDeck.pdf`](submission/ArriveAlive_PitchDeck.pdf) (editable: [`.pptx`](submission/ArriveAlive_PitchDeck.pptx))
+- Idea submission: [`submission/ArriveAlive_IdeaSubmission.pdf`](submission/ArriveAlive_IdeaSubmission.pdf) (editable: [`.docx`](submission/ArriveAlive_IdeaSubmission.docx))
 
 ## 8. Team
 
@@ -171,7 +192,7 @@ No hardware is needed: drivers use their existing Android phone. An optional ₹
 | **Akshay Singh Bhadouria** | Co-founder: product, engineering, data and field design, across all three verticals |
 | **Aditya Pratap Singh Tomar** | Co-founder: product, engineering, data and field design, across all three verticals |
 
-Both members worked on everything together, from problem research and the Nahra site study to the live-GPS engine, the Panchayat desk, the alert engine, the emergency flow, testing and the pitch.
+Both members worked on everything together, from problem research and the Nahra site study to the live-GPS engine, the Panchayat desk, the alert engine, the emergency flow, the database, testing and the pitch.
 
 ---
 
@@ -183,7 +204,7 @@ Both members worked on everything together, from problem research and the Nahra 
 
 | Item | Indicative cost |
 |---|---|
-| Cloud hosting (PostGIS + API + push notifications) | ~₹15,000 |
+| Cloud hosting (Vercel + Neon Postgres + push notifications) | ~₹15,000 |
 | Road survey by the Panchayat secretary and Rozgar Sahayak with phone (2 days) | ~₹10,000 |
 | First-aid / BTLS training for 10 volunteers + kits | ~₹40,000 |
 | QR "install the app" boards at bus stands, schools and dhabas (20) | ~₹20,000 |
@@ -209,8 +230,7 @@ Repairs and signs (school-zone kit, chevrons, junction treatment, solar lights) 
 The idea submission and pitch deck are generated from `submission/src/content.py`:
 
 ```bash
-npm run dev -- --host 127.0.0.1              # terminal 1
-node submission/src/screenshots.mjs          # fresh screenshots → submission/src/img/
+node submission/src/screenshots.mjs          # fresh screenshots from the live app → submission/src/img/
 pip install python-pptx python-docx
 python submission/src/build.py               # → .pptx, .docx and HTML
 node submission/src/pdf.mjs                  # → PDFs via Chrome
@@ -222,10 +242,11 @@ A 2-minute demo video shot list is in [`docs/DEMO_VIDEO_SCRIPT.md`](docs/DEMO_VI
 
 ```
 src/village/          Panchayat desk, driver alert demo, emergency flow, map component
-src/data/             Generated Nahra dataset, shared store, risk + action planner
+src/data/             Generated Nahra dataset, event reducer, synced store, risk + action planner
+api/                  Vercel functions: /api/ops (event log), /api/health (database status)
 src/features/         Live-GPS engine (speed, mapped limits, advisory, curves, signage, night,
                       blackspots, hazard reports, route comparison, voice alerts)
-scripts/              Data build script, Vite launcher
+scripts/              Data build, database setup (db-setup.mjs), Vite launcher
 data/osm/             Raw OpenStreetMap extracts used by the data build
 tests/                Unit + browser tests (node --test, Playwright)
 docs/phases/          Design notes for each engine phase

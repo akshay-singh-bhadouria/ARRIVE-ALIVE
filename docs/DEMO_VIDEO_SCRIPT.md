@@ -3,8 +3,8 @@
 Follows the hackathon structure: problem 20 s → solution working 70 s → impact 30 s.
 
 **Before you record:**
-- Run `npm run dev`.
-- Open two Chrome windows side by side: left `#/drive`, right `#/panchayat`.
+- Use the live app, https://arrive-alive-six.vercel.app (or `npm run dev` for an offline run).
+- Open two Chrome windows side by side: left `#/drive`, right `#/panchayat`. For extra impact, show the driver view on a real phone and the desk on the laptop: they sync through the database in about 2 s.
 - In the portal: **Alerts → Reset demo data**.
 - Set **Time speed 4×** and turn the system volume on, so the voice alerts are recorded.
 

@@ -60,7 +60,7 @@ def base(title, n):
     rect(s, 0, 0, 13.333, 0.08, fill=ACC, line=None, shape=MSO_SHAPE.RECTANGLE)
     if title: text(s, 0.6, 0.35, 12, 0.7, title, size=30, bold=True)
     text(s, 0.6, 7.0, 8, 0.35, (('ARRIVE ', {'bold': True}), ('ALIVE', {'bold': True, 'color': ACC}), ('   ·   Road Safety Hackathon 2027 · Theme 1', {'color': MUTED})), size=10)
-    text(s, 12.0, 7.0, 0.8, 0.35, f'{n}/10', size=10, color=MUTED, align=PP_ALIGN.RIGHT)
+    text(s, 12.0, 7.0, 0.8, 0.35, f'{n}/{len(SLIDES)}', size=10, color=MUTED, align=PP_ALIGN.RIGHT)
     return s
 
 for n, sl in enumerate(SLIDES, 1):
@@ -71,7 +71,8 @@ for n, sl in enumerate(SLIDES, 1):
         text(s, 0.8, 2.45, 11, 0.6, sl['subtitle'], size=26, color=INK)
         rect(s, 0.8, 3.35, 11.7, 1.25, fill=SURF, line=ACC)
         text(s, 1.1, 3.45, 11.2, 1.05, sl['hook'], size=22, bold=True, color=ACC, anchor=MSO_ANCHOR.MIDDLE)
-        text(s, 0.8, 4.95, 11.5, 1.6, list(sl['meta']), size=16, color=MUTED, spacing=6)
+        text(s, 0.8, 4.85, 11.5, 1.2, list(sl['meta']), size=15, color=MUTED, spacing=4)
+        text(s, 0.8, 6.0, 11.7, 0.8, [((f'{a}:  ', {'bold': True, 'color': ACC}), (b, {})) for a, b in sl['links']], size=15, spacing=2)
     elif k == 'compare':
         s = base(sl['title'], n)
         text(s, 0.6, 1.25, 5.6, 0.45, sl['left_title'], size=15, bold=True, color=MUTED)
@@ -134,21 +135,78 @@ for n, sl in enumerate(SLIDES, 1):
             rect(s, x, 1.3, 3.9, 5.35, fill=SURF, line=cols[i])
             text(s, x + 0.25, 1.42, 3.5, 0.5, h, size=19, bold=True, color=cols[i])
             bullets(s, x + 0.2, 2.0, 3.55, 4.6, items, size=14, dot=cols[i], spacing=9)
+    elif k == 'causes':
+        s = base(sl['title'], n)
+        cols = [WARN, '60A5FA', ACC, RED]
+        for i, (h, gap, ans) in enumerate(sl['cards']):
+            x, y = 0.6 + (i % 2) * 6.1, 1.3 + (i // 2) * 2.75
+            rect(s, x, y, 5.95, 2.6, fill=SURF, line=cols[i])
+            text(s, x + 0.25, y + 0.12, 5.5, 0.5, h, size=20, bold=True, color=cols[i])
+            text(s, x + 0.25, y + 0.65, 5.5, 1.1, gap, size=14, color=MUTED)
+            text(s, x + 0.25, y + 1.75, 5.5, 0.8, (('→  ', {'color': cols[i]}), (ans, {})), size=14, bold=True)
+    elif k == 'method':
+        s = base(sl['title'], n)
+        cols = [ACC, '60A5FA', WARN]
+        for i, c in enumerate(sl['cols']):
+            x = 0.6 + i * 4.1
+            rect(s, x, 1.25, 3.95, 5.45, fill=SURF, line=cols[i])
+            text(s, x + 0.22, 1.35, 3.5, 0.45, c['head'], size=18, bold=True, color=cols[i])
+            text(s, x + 0.22, 1.8, 3.5, 0.4, c['sub'], size=11, color=MUTED)
+            y = 2.3
+            for lbl, pts in c.get('bars', []):
+                text(s, x + 0.22, y, 2.9, 0.32, lbl, size=11)
+                text(s, x + 3.2, y, 0.55, 0.32, str(pts), size=11, bold=True, color=cols[i], align=PP_ALIGN.RIGHT)
+                rect(s, x + 0.25, y + 0.33, 3.45, 0.1, fill=PANEL, line=None, shape=MSO_SHAPE.RECTANGLE)
+                rect(s, x + 0.25, y + 0.33, 3.45 * pts / 30, 0.1, fill=cols[i], line=None, shape=MSO_SHAPE.RECTANGLE)
+                y += 0.6
+            if c.get('note'): text(s, x + 0.22, y + 0.05, 3.5, 0.8, c['note'], size=11.5, color=MUTED); y += 0.8
+            if c.get('formula'):
+                rect(s, x + 0.2, y, 3.55, 0.6, fill=PANEL, line=cols[i])
+                text(s, x + 0.25, y, 3.45, 0.6, c['formula'], size=12, bold=True, color=cols[i], align=PP_ALIGN.CENTER, anchor=MSO_ANCHOR.MIDDLE); y += 0.75
+            if c.get('items'): bullets(s, x + 0.18, y, 3.6, 6.6 - y, c['items'], size=12, dot=cols[i], spacing=6)
+    elif k == 'timeline':
+        s = base(sl['title'], n)
+        steps = sl['steps']; w = 12.1 / len(steps)
+        rect(s, 0.6 + w / 2, 1.62, 12.1 - w, 0.05, fill=LINE, line=None, shape=MSO_SHAPE.RECTANGLE)
+        cc = [RED, WARN, ACC, ACC, '60A5FA', '60A5FA']
+        for i, (t, h, d) in enumerate(steps):
+            x = 0.6 + i * w
+            o = s.shapes.add_shape(MSO_SHAPE.OVAL, Inches(x + w / 2 - 0.15), Inches(1.5), Inches(0.3), Inches(0.3))
+            o.fill.solid(); o.fill.fore_color.rgb = rgb(cc[i]); o.line.fill.background()
+            text(s, x + 0.05, 1.9, w - 0.1, 0.45, t, size=18, bold=True, color=cc[i], align=PP_ALIGN.CENTER)
+            text(s, x + 0.05, 2.35, w - 0.1, 0.4, h, size=14, bold=True, align=PP_ALIGN.CENTER)
+            text(s, x + 0.08, 2.75, w - 0.16, 1.3, d, size=11, color=MUTED, align=PP_ALIGN.CENTER)
+        for i, (h, items) in enumerate(sl['cols']):
+            x = 0.6 + i * 6.1
+            rect(s, x, 4.25, 5.95, 2.45, fill=SURF, line=[ACC, RED][i])
+            text(s, x + 0.25, 4.33, 5.5, 0.45, h, size=17, bold=True, color=[ACC, RED][i])
+            bullets(s, x + 0.2, 4.85, 5.6, 1.85, items, size=13, dot=[ACC, RED][i], spacing=5)
+    elif k == 'arch':
+        s = base(sl['title'], n)
+        cols = [ACC, 'F1F4EF', '60A5FA']
+        for i, (h, items) in enumerate(sl['boxes']):
+            x = 0.6 + i * 4.15
+            rect(s, x, 1.25, 3.7, 2.45, fill=SURF, line=cols[i])
+            text(s, x + 0.2, 1.32, 3.3, 0.45, h, size=18, bold=True, color=cols[i])
+            bullets(s, x + 0.15, 1.8, 3.45, 1.9, items, size=12, dot=cols[i], spacing=3)
+            if i < 2: text(s, x + 3.7, 2.2, 0.45, 0.5, '⇄', size=24, bold=True, color=ACC, align=PP_ALIGN.CENTER)
+        bullets(s, 0.6, 3.9, 12.1, 1.8, sl['bullets'], size=14, spacing=6)
+        for i, (h, d) in enumerate(sl['data']):
+            x = 0.6 + i * 4.07
+            rect(s, x, 5.75, 3.95, 0.95, fill=PANEL, line=[ACC, '60A5FA', WARN][i])
+            text(s, x + 0.18, 5.78, 3.65, 0.9, [(h, {'bold': True, 'color': [ACC, '60A5FA', WARN][i], 'size': 13}), (d, {'size': 11.5})])
     elif k == 'team':
         s = base(sl['title'], n)
         for i, (nm, role) in enumerate(sl['team']):
-            x = 0.6 + i * 3.05
-            rect(s, x, 1.3, 2.9, 1.7, fill=SURF, line=ACC)
-            text(s, x + 0.2, 1.4, 2.6, 0.9, nm, size=17, bold=True)
-            text(s, x + 0.2, 2.2, 2.6, 0.8, role, size=11, color=MUTED)
-        text(s, 0.6, 3.1, 6.0, 0.9, sl['team_note'], size=12, color=MUTED)
-        for i, (when, what) in enumerate(sl['roadmap']):
-            y = 1.3 + i * 1.12
-            rect(s, 6.9, y, 5.8, 1.0, fill=SURF)
-            text(s, 7.1, y + 0.05, 5.5, 0.95, [(when, {'bold': True, 'color': ACC, 'size': 14}), (what, {'size': 13})])
-        rect(s, 0.6, 4.75, 12.1, 0.85, fill=PANEL, line=WARN)
-        text(s, 0.8, 4.75, 11.7, 0.85, sl['support'], size=14, anchor=MSO_ANCHOR.MIDDLE)
-        text(s, 0.6, 5.8, 12, 0.9, [((f'{a}: ', {'bold': True, 'color': ACC}), (b, {})) for a, b in sl['links']], size=14)
+            x = 0.6 + i * 6.1
+            rect(s, x, 1.3, 5.95, 1.35, fill=SURF, line=ACC)
+            text(s, x + 0.25, 1.4, 5.5, 0.6, nm, size=22, bold=True)
+            text(s, x + 0.25, 2.0, 5.5, 0.5, role, size=13, color=MUTED)
+        text(s, 0.6, 2.8, 12.1, 0.7, sl['team_note'], size=14, color=MUTED)
+        rect(s, 0.6, 3.6, 12.1, 1.75, fill=PANEL, line='60A5FA')
+        text(s, 0.85, 3.66, 11.6, 0.4, 'Try it in one minute', size=16, bold=True, color='60A5FA')
+        bullets(s, 0.8, 4.08, 11.7, 1.25, sl['try'], size=13, dot='60A5FA', spacing=3)
+        text(s, 0.6, 5.55, 12.1, 1.2, [((f'{a}:  ', {'bold': True, 'color': ACC}), (b, {})) for a, b in sl['links']], size=18, spacing=6)
 prs.save(os.path.join(ROOT, 'ArriveAlive_PitchDeck.pptx'))
 
 # ---------------------------------------------------------------- HTML deck (for PDF)
@@ -177,7 +235,7 @@ table {{ border-collapse: collapse; width: 100%; font-size: 13pt; }}
 td, th {{ padding: .1in .14in; border: 1px solid #{LINE}; text-align: left; }}
 th {{ background: #{PANEL}; color: #{MUTED}; }}
 """
-def foot(n): return f'<div class="foot"><span><b>ARRIVE <span class="acc">ALIVE</span></b> &nbsp;·&nbsp; Road Safety Hackathon 2027 · Theme 1</span><span>{n}/10</span></div>'
+def foot(n): return f'<div class="foot"><span><b>ARRIVE <span class="acc">ALIVE</span></b> &nbsp;·&nbsp; Road Safety Hackathon 2027 · Theme 1</span><span>{n}/{len(SLIDES)}</span></div>'
 parts = []
 for n, sl in enumerate(SLIDES, 1):
     k, t = sl['kind'], E(sl.get('title', ''))
@@ -185,7 +243,8 @@ for n, sl in enumerate(SLIDES, 1):
         body = f"""<div style="padding-top:.75in"><div style="font-size:70pt;font-weight:900;letter-spacing:-.04em;line-height:1">ARRIVE <span class="acc">ALIVE</span></div>
         <div style="font-size:26pt;margin:.18in 0 .4in">{E(sl['subtitle'])}</div>
         <div class="card" style="border-color:#{ACC};font-size:22pt;font-weight:800;color:#{ACC};padding:.28in .3in">{E(sl['hook'])}</div>
-        <div class="muted" style="font-size:16pt;margin-top:.4in;line-height:1.7">{'<br>'.join(E(m) for m in sl['meta'])}</div></div>"""
+        <div class="muted" style="font-size:15pt;margin-top:.32in;line-height:1.6">{'<br>'.join(E(m) for m in sl['meta'])}</div>
+        <div style="font-size:15pt;margin-top:.2in;line-height:1.6">{'<br>'.join(f'<b class="acc">{E(a)}:</b>&nbsp; {E(b)}' for a, b in sl['links'])}</div></div>"""
     elif k == 'compare':
         rows = ''.join(f'<div class="card" style="background:#{PANEL};color:#{MUTED}">{E(a)}</div><div class="acc" style="font-size:22pt;font-weight:900;align-self:center">→</div><div class="card" style="border-color:#{ACC};font-weight:700">{E(b)}</div>' for a, b in sl['rows'])
         body = f"""<h2>{t}</h2><div style="display:grid;grid-template-columns:1fr .35in 1.08fr;gap:.14in .12in;font-size:15pt;align-items:stretch">
@@ -217,14 +276,50 @@ for n, sl in enumerate(SLIDES, 1):
         c = [ACC, '60A5FA', WARN]
         cols = ''.join(f'<div class="card" style="border-color:#{c[i]};min-height:5.2in;--dot:#{c[i]}"><div style="font-size:19pt;font-weight:900;color:#{c[i]};margin-bottom:.18in">{E(h)}</div><ul class="b" style="font-size:14pt">{"".join(f"<li>{E(x)}</li>" for x in items)}</ul></div>' for i, (h, items) in enumerate(sl['cols']))
         body = f'<h2>{t}</h2><div class="grid3">{cols}</div>'
+    elif k == 'causes':
+        c = [WARN, '60A5FA', ACC, RED]
+        cards = ''.join(f'<div class="card" style="border-color:#{c[i]};display:flex;flex-direction:column;gap:.1in"><div style="font-size:20pt;font-weight:900;color:#{c[i]}">{E(h)}</div><div class="muted" style="font-size:14pt;line-height:1.38;flex:1">{E(g)}</div><div style="font-size:14pt;font-weight:700;line-height:1.35"><span style="color:#{c[i]}">→</span> {E(a)}</div></div>' for i, (h, g, a) in enumerate(sl['cards']))
+        body = f'<h2>{t}</h2><div style="display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:2.6in;gap:.18in">{cards}</div>'
+    elif k == 'method':
+        c = [ACC, '60A5FA', WARN]
+        cols = ''
+        for i, col in enumerate(sl['cols']):
+            inner = f'<div style="font-size:18pt;font-weight:900;color:#{c[i]}">{E(col["head"])}</div><div class="muted" style="font-size:11pt;margin-bottom:.16in">{E(col["sub"])}</div>'
+            for lbl, pts in col.get('bars', []):
+                inner += f'<div style="display:flex;justify-content:space-between;font-size:11pt"><span>{E(lbl)}</span><b style="color:#{c[i]}">{pts}</b></div><div style="height:.1in;background:#{PANEL};border-radius:3px;margin:.03in 0 .11in"><div style="height:100%;width:{pts / 30 * 100:.0f}%;background:#{c[i]};border-radius:3px"></div></div>'
+            if col.get('note'): inner += f'<div class="muted" style="font-size:11.5pt;margin:.06in 0 .1in">{E(col["note"])}</div>'
+            if col.get('formula'): inner += f'<div style="background:#{PANEL};border:1px solid #{c[i]};border-radius:10px;padding:.1in;text-align:center;font-weight:800;color:#{c[i]};font-size:12.5pt;margin-bottom:.16in">{E(col["formula"])}</div>'
+            if col.get('items'): inner += f'<ul class="b" style="font-size:12pt;gap:.09in">{"".join(f"<li>{E(x)}</li>" for x in col["items"])}</ul>'
+            cols += f'<div class="card" style="border-color:#{c[i]};height:5.4in;--dot:#{c[i]}">{inner}</div>'
+        body = f'<h2>{t}</h2><div class="grid3">{cols}</div>'
+    elif k == 'timeline':
+        cc = [RED, WARN, ACC, ACC, '60A5FA', '60A5FA']
+        steps = ''.join(f'<div style="text-align:center;position:relative"><div style="width:.3in;height:.3in;border-radius:50%;background:#{cc[i]};margin:0 auto .12in;position:relative;z-index:1"></div><div style="font-size:18pt;font-weight:900;color:#{cc[i]}">{E(a)}</div><div style="font-size:14pt;font-weight:800;margin:.04in 0">{E(b)}</div><div class="muted" style="font-size:11pt;line-height:1.35;padding:0 .05in">{E(d)}</div></div>' for i, (a, b, d) in enumerate(sl['steps']))
+        n_ = len(sl['steps'])
+        bc = [ACC, RED]
+        cols = ''.join(f'<div class="card" style="border-color:#{bc[i]};--dot:#{bc[i]}"><div style="font-size:17pt;font-weight:900;color:#{bc[i]};margin-bottom:.12in">{E(h)}</div><ul class="b" style="font-size:13pt;gap:.08in">{"".join(f"<li>{E(x)}</li>" for x in items)}</ul></div>' for i, (h, items) in enumerate(sl['cols']))
+        body = f"""<h2>{t}</h2><div style="position:relative;display:grid;grid-template-columns:repeat({n_},1fr);height:2.75in">
+        <div style="position:absolute;top:.13in;left:{50 / n_:.2f}%;right:{50 / n_:.2f}%;height:.05in;background:#{LINE}"></div>{steps}</div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:.2in">{cols}</div>"""
+    elif k == 'arch':
+        c = [ACC, INK, '60A5FA']
+        boxes = ''
+        for i, (h, items) in enumerate(sl['boxes']):
+            boxes += f'<div class="card" style="border-color:#{c[i]};--dot:#{c[i]}"><div style="font-size:18pt;font-weight:900;color:#{c[i]};margin-bottom:.1in">{E(h)}</div><ul class="b" style="font-size:12pt;gap:.05in">{"".join(f"<li>{E(x)}</li>" for x in items)}</ul></div>'
+            if i < 2: boxes += '<div class="acc" style="align-self:center;text-align:center;font-size:26pt;font-weight:900">⇄</div>'
+        dc = [ACC, '60A5FA', WARN]
+        data = ''.join(f'<div class="card" style="background:#{PANEL};border-color:#{dc[i]};padding:.1in .18in"><div style="font-weight:900;color:#{dc[i]};font-size:13pt">{E(h)}</div><div style="font-size:11.5pt">{E(d)}</div></div>' for i, (h, d) in enumerate(sl['data']))
+        body = f"""<h2>{t}</h2><div style="display:grid;grid-template-columns:1fr .45in 1fr .45in 1fr;height:2.45in">{boxes}</div>
+        <ul class="b" style="font-size:14pt;margin:.2in 0 .18in;gap:.08in">{''.join(f'<li>{E(b)}</li>' for b in sl['bullets'])}</ul>
+        <div class="grid3" style="gap:.15in">{data}</div>"""
     elif k == 'team':
-        team = ''.join(f'<div class="card" style="border-color:#{ACC}"><div style="font-size:17pt;font-weight:800">{E(a)}</div><div class="muted" style="font-size:11pt;margin-top:.08in">{E(b)}</div></div>' for a, b in sl['team'])
-        road = ''.join(f'<div class="card" style="margin-bottom:.12in"><div class="acc" style="font-weight:800;font-size:14pt">{E(a)}</div><div style="font-size:13pt">{E(b)}</div></div>' for a, b in sl['roadmap'])
-        links = '<br>'.join(f'<b class="acc">{E(a)}:</b> {E(b)}' for a, b in sl['links'])
-        body = f"""<h2>{t}</h2><div style="display:grid;grid-template-columns:6.1in 1fr;gap:.3in"><div><div style="display:grid;grid-template-columns:1fr 1fr;gap:.18in">{team}</div>
-        <p class="muted" style="font-size:12pt;margin-top:.16in">{E(sl['team_note'])}</p></div><div>{road}</div></div>
-        <div class="card" style="background:#{PANEL};border-color:#{WARN};font-size:14pt;margin-top:.1in">{E(sl['support'])}</div>
-        <p style="font-size:14pt;margin-top:.2in;line-height:1.6">{links}</p>"""
+        team = ''.join(f'<div class="card" style="border-color:#{ACC}"><div style="font-size:22pt;font-weight:800">{E(a)}</div><div class="muted" style="font-size:13pt;margin-top:.06in">{E(b)}</div></div>' for a, b in sl['team'])
+        tries = ''.join(f'<li>{E(x)}</li>' for x in sl['try'])
+        links = '<br>'.join(f'<b class="acc">{E(a)}:</b>&nbsp; {E(b)}' for a, b in sl['links'])
+        body = f"""<h2>{t}</h2><div style="display:grid;grid-template-columns:1fr 1fr;gap:.2in">{team}</div>
+        <p class="muted" style="font-size:14pt;margin:.18in 0 .2in;line-height:1.4">{E(sl['team_note'])}</p>
+        <div class="card" style="background:#{PANEL};border-color:#60A5FA;--dot:#60A5FA"><div style="font-size:16pt;font-weight:900;color:#60A5FA;margin-bottom:.1in">Try it in one minute</div><ul class="b" style="font-size:13pt;gap:.06in">{tries}</ul></div>
+        <p style="font-size:18pt;margin-top:.25in;line-height:1.6">{links}</p>"""
     parts.append(f'<section class="slide">{body}{foot(n)}</section>')
 open(os.path.join(BUILD, 'deck.html'), 'w', encoding='utf8').write(f'<!doctype html><meta charset="utf-8"><style>{DECK_CSS}</style>{"".join(parts)}')
 
@@ -252,10 +347,10 @@ shots = f"""<div class="shots"><div><img src="{imgurl('portal-overview.png')}"><
 team = ' and '.join(n for n, _ in TEAM)
 idea_html = f"""<!doctype html><meta charset="utf-8"><style>{IDEA_CSS}</style>
 <div class="hero"><h1>ARRIVE <span class="acc">ALIVE</span></h1><div class="sub">{E(SUBTITLE)}: Idea Submission</div>
-<div class="meta">Road Safety Hackathon 2027 · IIT Madras · {E(THEME)}<br>{E(SITE)}<br>Team: {E(team)}</div>
+<div class="meta">Road Safety Hackathon 2027 · IIT Madras · {E(THEME)}<br>{E(SITE)}<br>Team: {E(team)}<br>Live app: <span class="acc">{E(LIVE)}</span> · Code: <span class="acc">{E(REPO)}</span></div>
 <div class="tag">{E(TAGLINE)}</div></div>
 {sec}{shots}
-<div class="foot">Proof of concept: complete repository with README (setup, architecture, data, results, limitations). Demo video: {E(VIDEO)}. Map data © OpenStreetMap contributors (ODbL). National statistics: MoRTH 2024 as quoted in the hackathon brief. Site hazard, crash and telemetry records in the proof of concept are labelled demo values.</div>"""
+<div class="foot">Live proof of concept: {E(LIVE)} · Source code and README (setup, architecture, data, results, limitations): {E(REPO)}. Map data © OpenStreetMap contributors (ODbL). National statistics: MoRTH 2024 as quoted in the hackathon brief. Site hazard, crash and telemetry records in the proof of concept are labelled demo values.</div>"""
 open(os.path.join(BUILD, 'idea.html'), 'w', encoding='utf8').write(idea_html)
 
 doc = Document()
@@ -264,7 +359,7 @@ st = doc.styles['Normal']; st.font.name = 'Calibri'; st.font.size = DPt(10.5)
 h = doc.add_paragraph(); r = h.add_run('ARRIVE '); r.bold = True; r.font.size = DPt(26)
 r = h.add_run('ALIVE'); r.bold = True; r.font.size = DPt(26); r.font.color.rgb = DRGB(0x5C, 0x8A, 0x12)
 p = doc.add_paragraph(); r = p.add_run(SUBTITLE + ': Idea Submission'); r.font.size = DPt(14); r.bold = True
-p = doc.add_paragraph(f'Road Safety Hackathon 2027 · IIT Madras · {THEME}\n{SITE}\nTeam: {team}'); p.runs[0].font.color.rgb = DRGB(0x55, 0x55, 0x55)
+p = doc.add_paragraph(f'Road Safety Hackathon 2027 · IIT Madras · {THEME}\n{SITE}\nTeam: {team}\nLive app: {LIVE}\nCode: {REPO}'); p.runs[0].font.color.rgb = DRGB(0x55, 0x55, 0x55)
 p = doc.add_paragraph(); r = p.add_run(TAGLINE); r.italic = True; r.bold = True
 for hd, ps in IDEA:
     doc.add_heading(hd, level=2)
@@ -273,6 +368,6 @@ doc.add_heading('Screenshots (working proof of concept)', level=2)
 for f, cap in [('portal-overview.png', 'Vertical 1 · Gram Panchayat Road Safety Desk'), ('drive-alert.png', 'Vertical 2 · Driver alerts on real Nahra road geometry'), ('emergency.png', 'Vertical 3 · Emergency golden-hour link')]:
     doc.add_picture(os.path.join(IMG, f), width=Cm(16.5))
     c = doc.add_paragraph(cap); c.alignment = WD_ALIGN_PARAGRAPH.CENTER; c.runs[0].font.size = DPt(9)
-doc.add_paragraph(f'Demo video: {VIDEO}. Map data © OpenStreetMap contributors (ODbL). Site hazard, crash and telemetry records in the proof of concept are labelled demo values.').runs[0].font.size = DPt(9)
+doc.add_paragraph(f'Live proof of concept: {LIVE}. Source code: {REPO}. Map data © OpenStreetMap contributors (ODbL). Site hazard, crash and telemetry records in the proof of concept are labelled demo values.').runs[0].font.size = DPt(9)
 doc.save(os.path.join(ROOT, 'ArriveAlive_IdeaSubmission.docx'))
 print('built pptx, docx, html')
