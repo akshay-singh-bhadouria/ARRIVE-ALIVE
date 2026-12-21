@@ -20,7 +20,7 @@ export function SearchResults({ search }: { search: SearchController }) {
   return (
     <section className="search-results" aria-label="Place search">
       <div className="flex items-center justify-between">
-        <h2 className="eyebrow">{panel.field} search</h2>
+        <h2 className="eyebrow">{panel.items?.length ? 'Choose your ' + (panel.field === 'source' ? 'starting point' : 'destination') : panel.field + ' search'}</h2>
         <button aria-label="Dismiss results" onClick={search.dismiss}><X size={16} /></button>
       </div>
       {panel.message && <p role="status">{panel.message}</p>}

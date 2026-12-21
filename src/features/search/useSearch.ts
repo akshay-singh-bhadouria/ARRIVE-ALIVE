@@ -54,7 +54,7 @@ export function useSearch(location: LocationController) {
     }
     location.suspend()
     setEntries(prev => ({ ...prev, [field]: {text: place.name, place} }))
-    setExpanded(false)
+    if (other) setExpanded(false)
   }
 
   function chooseGps() {
