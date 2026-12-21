@@ -3,6 +3,9 @@
   "framework": "vite",
   "buildCommand": "npm run build",
   "outputDirectory": "dist",
+  "rewrites": [
+    { "source": "/api/places", "destination": "https://photon.komoot.io/api/" }
+  ],
   "regions": [
     "sin1"
   ]

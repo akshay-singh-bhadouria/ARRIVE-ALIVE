@@ -22,7 +22,7 @@ try{
   await page.route('**/blackspots/sources.ts*',r=>r.fulfill({contentType:'application/javascript',body:'export const reviewed='+JSON.stringify([review])}))
   await page.route('**/*.mvt',r=>r.fulfill({status:204}))
   let requests=0
-  await page.route('https://photon.komoot.io/**',r=>{
+  await page.route('**/api/places?**',r=>{
     const name=new URL(r.request().url()).searchParams.get('q')
     return r.fulfill({json:{features:[{properties:{name},geometry:{type:'Point',coordinates:name==='Origin'?points[0]:points.at(-1)}}]}})
   })

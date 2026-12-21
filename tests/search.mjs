@@ -24,8 +24,9 @@ try {
     Duplicate:[place('Same point',23.17,79.93)],
     Slow:[place('Obsolete',21,78)],
   }
-  await page.route('https://photon.komoot.io/**',async route=>{
+  await page.route('**/api/places?**',async route=>{
     const url = new URL(route.request().url())
+    assert.equal(url.origin, new URL(page.url()).origin)
     const q = url.searchParams.get('q')
     assert.equal(url.searchParams.get('lat'),'23')
     assert.equal(url.searchParams.get('lon'),'79')

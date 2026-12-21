@@ -1,7 +1,7 @@
 import type { Geocoder, Place } from './types'
 
 // Use a Photon-compatible instance for anything beyond occasional development searches.
-const endpoint = import.meta.env.VITE_PHOTON_URL || 'https://photon.komoot.io/api/'
+const endpoint = import.meta.env.VITE_PHOTON_URL || '/api/places'
 
 function parseFeature(feature: unknown): Place[] {
   if (!feature || typeof feature !== 'object') return []

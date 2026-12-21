@@ -11,7 +11,7 @@ try {
   const points=Array.from({length:23},(_,i)=>[79.932+i*.000098,23.17])
   let requests=0, routes=0
   await page.route('**/*.mvt',r=>r.fulfill({status:204}))
-  await page.route('https://photon.komoot.io/**',r=>{
+  await page.route('**/api/places?**',r=>{
     const name=new URL(r.request().url()).searchParams.get('q')
     return r.fulfill({json:{features:[{properties:{name},geometry:{type:'Point',coordinates:name==='Start'?points[0]:points.at(-1)}}]}})
   })

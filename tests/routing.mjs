@@ -18,7 +18,7 @@ try {
   const errors = []
   page.on('pageerror',e=>errors.push(e.message))
   if (!full) await page.route('**/*.mvt',r=>r.fulfill({status:204}))
-  await page.route('https://photon.komoot.io/**',r=>{
+  await page.route('**/api/places?**',r=>{
     const name = new URL(r.request().url()).searchParams.get('q')
     return r.fulfill({json:{features:[{properties:{name},geometry:{type:'Point',coordinates:cities[name]}}]}})
   })
