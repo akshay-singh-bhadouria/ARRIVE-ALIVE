@@ -33,7 +33,8 @@ export const photon: Geocoder = {
   async search(query, signal) {
     const url = new URL(endpoint, window.location.href)
     // Fixed regional bias. The user's GPS fix is never part of a search.
-    url.search = new URLSearchParams({q: query, lang: 'en', limit: '8', lat: '23', lon: '79', zoom: '5'}).toString()
+    url.search = new URLSearchParams(endpoint === '/api/places' ? {q: query} :
+      {q: query, lang: 'en', limit: '8', lat: '23', lon: '79', zoom: '5'}).toString()
     const response = await fetch(url, { signal, credentials: 'omit', referrerPolicy: 'strict-origin' })
     if (response.status === 429) {
       const after = response.headers.get('Retry-After')
