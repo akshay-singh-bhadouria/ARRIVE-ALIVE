@@ -1,6 +1,6 @@
 # ARRIVE ALIVE: Village-to-Highway Speed Safety Network
 
-**Road Safety Hackathon 2027 (IIT Madras) · Theme 1: Safer Speeds on Rural Roads and Highways**
+**Theme : Safer Speeds on Rural Roads and Highways**
 Pilot site: **Nahra (Nanhwara), Gram Panchayat Gwari, Patan tehsil, Jabalpur, Madhya Pradesh**
 Team: **Akshay Singh Bhadouria** and **Aditya Pratap Singh Tomar**
 
